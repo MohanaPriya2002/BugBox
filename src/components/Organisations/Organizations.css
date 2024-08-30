@@ -3,6 +3,9 @@
     font-size: xxx-large;
     font-weight: 700;
     padding-top: -10px;
+        background-color: #c3c6c6;
+    text-align: center;
+    padding: inherit;
 }
 .gallery-container {
   position: relative;

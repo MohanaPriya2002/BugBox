@@ -8,7 +8,19 @@ import Stack from '@mui/material/Stack';
 import TextField from '@mui/material/TextField';
 import Typography from '@mui/material/Typography';
 import ImageList from './../Imagelist/Imagelist';
+import TextTransition, { presets } from 'react-text-transition';
+const TEXTS = ['We teach', 'We Simplify', 'We Make it easy'];
+
 export default function Hero() {
+  const [index, setIndex] = React.useState(0);
+
+  React.useEffect(() => {
+    const intervalId = setInterval(
+      () => setIndex((index) => index + 1),
+      3000, // every 3 seconds
+    );
+    return () => clearTimeout(intervalId);
+  }, []);
   return (
     <Box
       id="hero"
@@ -45,7 +57,9 @@ export default function Hero() {
               fontSize: 'clamp(3.5rem, 10vw, 4rem)',
             }}
           >
-            Simplifying digitech experience for teachers&nbsp;
+    <h1>
+      <TextTransition springConfig={presets.wobbly}>{TEXTS[index % TEXTS.length]}</TextTransition>
+    </h1>
             <Typography
               component="span"
               variant="h1"
