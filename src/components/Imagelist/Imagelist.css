@@ -1,0 +1,21 @@
+.collage {
+  display: flex;
+  flex-wrap: wrap;
+  padding: 0 4px;
+}
+
+/* Create two equal columns that sits next to each other */
+.image-column {
+  flex: 50%;
+  padding: 0 4px;
+}
+
+.image-column img {
+  width: 404px;
+  margin-top: 8px;
+  vertical-align: middle;
+  border-radius: 8px;
+}
+#picture{
+  height: 227px;
+}
