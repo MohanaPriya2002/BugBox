@@ -7,10 +7,10 @@ const Organizations = () => {
   
   return (
     <div>
-<div className='text-heading pb-10'>
-  Organizations
+<div className='text-heading pb-10' >
+  Partner Organizations
 </div>
-<div class="gallery-container">
+<div class="gallery-container pt-8">
   <div class="thumbnails"></div>
   <div class="slides">
     <div><img src={image1}/></div>
