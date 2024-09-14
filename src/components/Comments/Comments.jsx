@@ -8,7 +8,7 @@ const Comments = () => {
         <Card title={"River"} img={"https://plus.unsplash.com/premium_photo-1674729243673-0b5e871a8a24?w=500&auto=format&fit=crop&q=60&ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxzZWFyY2h8NXx8YmFja2dyb3VuZHxlbnwwfHwwfHx8MA%3D%3D"} content={"The Bugbox design is really amazing. I would like to have my own. Dylan taught us how to start coding."} grade={"Grade 3"}/>
         <Card title={"Isabella"} img={"https://plus.unsplash.com/premium_photo-1674729243673-0b5e871a8a24?w=500&auto=format&fit=crop&q=60&ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxzZWFyY2h8NXx8YmFja2dyb3VuZHxlbnwwfHwwfHx8MA%3D%3D"} content={"“Instead of only seeing the robots on the screen, we also got to interact with in real life. I like how Polly moves and you can see the components inside her.”"} grade={"Grade 4"}/>
         <Card title={"Abel"} img={"https://plus.unsplash.com/premium_photo-1674729243673-0b5e871a8a24?w=500&auto=format&fit=crop&q=60&ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxzZWFyY2h8NXx8YmFja2dyb3VuZHxlbnwwfHwwfHx8MA%3D%3D"} content={"I love fiddling with all the wires that made Dot spin, go forward and reverse"} grade={"Grade 4"}/>
-        
+       
 
 
     </div>
