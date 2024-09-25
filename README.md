@@ -1,70 +1,49 @@
-# Getting Started with Create React App
+# BugBox
 
-This project was bootstrapped with [Create React App](https://github.com/facebook/create-react-app).
+**BugBox** is an innovative educational platform dedicated to revolutionizing the way digital technology is taught in schools. Our mission is to simplify the digital technology curriculum for teachers while inspiring creativity, confidence, and courage in students through hands-on learning solutions. BugBox seamlessly integrates physical and digital teaching tools, allowing students to explore STEM concepts in an engaging and interactive manner. By fostering a learning environment where curiosity thrives and failure is seen as a stepping stone to discovery, BugBox aims to prepare students to tackle the challenges of the future.
 
-## Available Scripts
+## Prerequisites
 
-In the project directory, you can run:
+To set up and run the BugBox project locally, you'll need the following tools installed on your system:
 
-### `npm start`
+- **Node.js** (v14.x or higher): Node.js is a JavaScript runtime built on Chrome's V8 JavaScript engine. It’s required to run the development server and build scripts.
+- **npm** (v6.x or higher) or **yarn** (v1.x or higher): These are package managers that help in managing the dependencies of the project.
+- **Git**: Git is used for version control and allows you to clone the repository to your local machine.
 
-Runs the app in the development mode.\
-Open [http://localhost:3000](http://localhost:3000) to view it in your browser.
+## Repository Structure
 
-The page will reload when you make changes.\
-You may also see any lint errors in the console.
+The BugBox repository is organized as follows to ensure a clean and maintainable codebase:
 
-### `npm test`
+- **src/components/**:
+  - **Accordion**: A collapsible section used for organizing content into expandable panels. Ideal for FAQs or detailed information sections.
+  - **Card**: A flexible container component used for displaying information in a structured and visually appealing manner. This component is highly reusable and can be customized through props to display different types of content such as reviews, educational tools, or resources.
+  - **Comments**: A section dedicated to user feedback, allowing students and teachers to leave reviews and comments. This component is built upon the Card component to maintain consistency in design.
+  - **Header**: The top section of the website, featuring the logo, navigation menu, and other key elements. It provides a consistent user experience across different pages.
+  - **ImageList**: A grid or list of images showcasing educational tools, student projects, or other resources related to BugBox.
+  - **Navbar**: A navigation bar that provides links to the primary sections of the website, such as Home, About, Contact, and Login pages.
+  - **Organisations**: A dedicated section for displaying logos and information about organizations that are affiliated with or use BugBox.
 
-Launches the test runner in the interactive watch mode.\
-See the section about [running tests](https://facebook.github.io/create-react-app/docs/running-tests) for more information.
+- **src/pages/**:
+  - **AboutPage**: Provides detailed information about BugBox, including its mission, history, and the story behind its creation.
+  - **ContactPage**: Contains contact information and a form for users to reach out to the BugBox team with inquiries or support requests.
+  - **LandingPage**: The main entry point of the website, designed to capture the attention of visitors and provide an overview of what BugBox offers. This page includes key elements like the hero section, introductory content, and calls to action.
 
-### `npm run build`
+- **public/**:
+  - **index.html**: The main HTML template used by the React application.
+  - **images/**: Contains static images used throughout the website, such as logos, icons, and educational tool images.
+  - **favicon.ico**: The favicon displayed in the browser tab.
 
-Builds the app for production to the `build` folder.\
-It correctly bundles React in production mode and optimizes the build for the best performance.
+- **README.md**: This document, providing comprehensive instructions for setting up and understanding the BugBox project.
 
-The build is minified and the filenames include the hashes.\
-Your app is ready to be deployed!
+- **package.json**: Lists the project dependencies, scripts for running and building the project, and other metadata related to the project.
 
-See the section about [deployment](https://facebook.github.io/create-react-app/docs/deployment) for more information.
+## Getting Started
 
-### `npm run eject`
+To get the BugBox project up and running on your local machine, follow these steps:
 
-**Note: this is a one-way operation. Once you `eject`, you can't go back!**
+1. **Clone the Repository:**
 
-If you aren't satisfied with the build tool and configuration choices, you can `eject` at any time. This command will remove the single build dependency from your project.
+   Begin by cloning the BugBox repository from GitHub to your local machine:
 
-Instead, it will copy all the configuration files and the transitive dependencies (webpack, Babel, ESLint, etc) right into your project so you have full control over them. All of the commands except `eject` will still work, but they will point to the copied scripts so you can tweak them. At this point you're on your own.
-
-You don't have to ever use `eject`. The curated feature set is suitable for small and middle deployments, and you shouldn't feel obligated to use this feature. However we understand that this tool wouldn't be useful if you couldn't customize it when you are ready for it.
-
-## Learn More
-
-You can learn more in the [Create React App documentation](https://facebook.github.io/create-react-app/docs/getting-started).
-
-To learn React, check out the [React documentation](https://reactjs.org/).
-
-### Code Splitting
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/code-splitting](https://facebook.github.io/create-react-app/docs/code-splitting)
-
-### Analyzing the Bundle Size
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size](https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size)
-
-### Making a Progressive Web App
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app](https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app)
-
-### Advanced Configuration
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/advanced-configuration](https://facebook.github.io/create-react-app/docs/advanced-configuration)
-
-### Deployment
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/deployment](https://facebook.github.io/create-react-app/docs/deployment)
-
-### `npm run build` fails to minify
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify](https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify)
+   ```bash
+   git clone https://github.com/your-username/bugbox.git
