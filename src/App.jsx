@@ -2,7 +2,7 @@
 // import './App.css';
 // import button from './Button.jsx';
 // import ButtonUsage from './Button.jsx';
-// import Hero from './components/Header/Header.jsx';
+// import HelpHero from './components/NewHeader/Header.jsx';
 // import Navbar from './components/Navbar/Navbar.jsx'
 // import "./.././src/components/Imagelist/Imagelist.css"
 // import "./.././src/components/Organisations/Organizations.css"
@@ -28,7 +28,7 @@
 // export default App;
 import React from 'react'
 import LandingPage from './pages/LandingPage'
-import { Route, Routes } from 'react-router'
+import { Route, Routes } from 'react-router-dom'
 import './App.css';
 import AboutPage from './pages/AboutPage';
 import ContactPage from './pages/ContactPage';
@@ -38,8 +38,8 @@ const App = () => {
 
     <Routes>
     <Route path='/' element={<LandingPage />} />
-    <Route path='/about' element={<AboutPage/>} />
-    <Route path='/contact' element={<ContactPage/>}/>
+    <Route path="/about" element={<AboutPage/>} />
+    <Route path="/contact" element={<ContactPage/>}/>
 
     </Routes>
   )

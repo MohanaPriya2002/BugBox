@@ -1,0 +1,125 @@
+/* ContactPage.css */
+
+/* Wrapper for the entire ContactPage */
+.App {
+    font-family: 'Roboto', sans-serif;
+    margin: 0;
+    padding: 0;
+    background-color: #f9f9f9; /* Light background for the page */
+  }
+  
+  /* Hero section styling */
+  .App .hero {
+    background-color: #4CAF50;
+    color: white;
+    padding: 40px 0;
+    text-align: center;
+    font-size: 2rem;
+  }
+  
+  .App .hero h1 {
+    margin-bottom: 10px;
+  }
+  
+  /* Navbar styling */
+  .App nav {
+    background-color: #333;
+    padding: 10px 20px;
+  }
+  
+  .App nav ul {
+    list-style-type: none;
+    padding: 0;
+    display: flex;
+    justify-content: space-around;
+  }
+  
+  .App nav ul li {
+    margin: 0 15px;
+  }
+  
+  .App nav ul li a {
+    color: white;
+    text-decoration: none;
+    font-size: 1.1rem;
+  }
+  
+  .App nav ul li a:hover {
+    text-decoration: underline;
+  }
+  
+  /* Organizations Section */
+  .App .organizations {
+    padding: 50px 20px;
+    background-color: #f0f0f0;
+  }
+  
+  .App .organizations h2 {
+    text-align: center;
+    font-size: 2rem;
+    margin-bottom: 30px;
+  }
+  
+  .App .organizations .organization-card {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+  
+  .App .organizations .organization-card .card {
+    margin: 10px;
+    padding: 20px;
+    background-color: #fff;
+    border-radius: 8px;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+    width: 250px;
+    text-align: center;
+  }
+  
+  .App .organizations .organization-card .card h3 {
+    margin-bottom: 15px;
+    font-size: 1.3rem;
+  }
+  
+  /* Comments Section */
+  .App .comments {
+    padding: 40px 20px;
+    background-color: #fff;
+    border-top: 2px solid #eee;
+  }
+  
+  .App .comments h2 {
+    text-align: center;
+    font-size: 2rem;
+    margin-bottom: 20px;
+  }
+  
+  .App .comments .comment-item {
+    margin: 15px 0;
+    padding: 20px;
+    background-color: #f7f7f7;
+    border-radius: 8px;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+  }
+  
+  .App .comments .comment-item p {
+    font-size: 1rem;
+    line-height: 1.5;
+  }
+  
+  /* FAQ Section */
+  #faq {
+    text-align: center;
+    font-size: 2rem;
+    margin-top: 60px;
+  }
+  
+  #faq h2 {
+    color: #333;
+  }
+  
+  .App .accordion {
+    margin-top: 20px;
+    padding: 0 20px;
+  }
+  
