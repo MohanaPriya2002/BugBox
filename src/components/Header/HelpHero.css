@@ -13,5 +13,5 @@
   
   /* Apply the animation to the header */
   .blinking-header {
-    animation: blink 1s linear infinite;
+    animation: blink 3s linear infinite;
   }
