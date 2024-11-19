@@ -5,6 +5,40 @@ import { FaApple } from "react-icons/fa6";
 import { FaTwitter } from "react-icons/fa";
 import { MdEmail } from "react-icons/md";
 import { IoIosPhonePortrait } from "react-icons/io";
+import LoginOption from "../components/LoginOption/LoginOption";
+
+const logoSize = 30;
+
+const options = [
+  {
+    name: "Facebook",
+    logo: <FaFacebook size={logoSize} color="#1877F2" />,
+  },
+  {
+    name: "Google",
+    logo: <FcGoogle size={logoSize} />,
+  },
+  {
+    name: "Apple",
+    logo: (
+      <div className="rounded-full p-[4px] flex justify-center items-center bg-black  w-8 aspect-square">
+        <FaApple size={20} color="white" />
+      </div>
+    ),
+  },
+  {
+    name: "Twitter",
+    logo: <FaTwitter size={logoSize} color="#1DA1F2" />,
+  },
+  {
+    name: "Email",
+    logo: <MdEmail size={logoSize} />,
+  },
+  {
+    name: "Phone",
+    logo: <IoIosPhonePortrait size={logoSize} />,
+  },
+];
 
 const LoginPage = () => {
   return (
@@ -17,47 +51,9 @@ const LoginPage = () => {
         </p>
         {/* login options */}
         <div className="space-y-3 my-2 w-full text-lg">
-          <div className="rounded-full px-4 py-4 border border-black flex items-center  gap-2 cursor-pointer">
-            <FaFacebook size={30} color="#1877F2" className="ml-4" />
-            <p className="text-center w-full relative right-4">
-              Continue with Facebook
-            </p>
-          </div>
-          <div className="rounded-full px-4 py-4 border border-black flex items-center  gap-2 cursor-pointer">
-            <FcGoogle size={30} className="ml-4" />
-            <p className="text-center w-full relative right-4">
-              Continue with Google
-            </p>
-          </div>
-          <div className="rounded-full px-4 py-4 border border-black flex items-center  gap-2 cursor-pointer">
-            <div className="rounded-full flex justify-center items-center bg-black ml-4 w-8 aspect-square">
-              <FaApple size={20} color="white" />
-            </div>
-
-            <p className="text-center w-full relative right-4">
-              Continue with Apple
-            </p>
-          </div>
-          <div className="rounded-full px-4 py-4 border border-black flex items-center  gap-2 cursor-pointer">
-            <FaTwitter size={30} className="ml-4" color="#1DA1F2" />
-            <p className="text-center w-full relative right-4">
-              Continue with Twitter
-            </p>
-          </div>
-          <div className="rounded-full px-4 py-4 border border-black flex items-center  gap-2 cursor-pointer">
-            <MdEmail size={30} className="ml-4" />
-
-            <p className="text-center w-full relative right-4">
-              Continue with Email
-            </p>
-          </div>
-          <div className="rounded-full px-4 py-4 border border-black flex items-center  gap-2 cursor-pointer">
-            <IoIosPhonePortrait size={30} className="ml-4" />
-
-            <p className="text-center w-full relative right-4">
-              Continue with Phone
-            </p>
-          </div>
+          {options.map((option, index) => (
+            <LoginOption logo={option.logo} name={option.name} />
+          ))}
         </div>
       </div>
     </div>
