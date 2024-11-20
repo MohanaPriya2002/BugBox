@@ -11,15 +11,17 @@ const logoSize = 30;
 
 const options = [
   {
-    name: "Facebook",
+    optionName: "Facebook",
     logo: <FaFacebook size={logoSize} color="#1877F2" />,
+    handleClick: () => console.log(`logging in with Facebook`),
+    // implement firebase login logic
   },
   {
-    name: "Google",
+    optionName: "Google",
     logo: <FcGoogle size={logoSize} />,
   },
   {
-    name: "Apple",
+    optionName: "Apple",
     logo: (
       <div className="rounded-full p-[4px] flex justify-center items-center bg-black  w-8 aspect-square">
         <FaApple size={20} color="white" />
@@ -27,32 +29,39 @@ const options = [
     ),
   },
   {
-    name: "Twitter",
+    optionName: "Twitter",
     logo: <FaTwitter size={logoSize} color="#1DA1F2" />,
   },
   {
-    name: "Email",
+    optionName: "Email",
     logo: <MdEmail size={logoSize} />,
   },
   {
-    name: "Phone",
+    optionName: "Phone",
     logo: <IoIosPhonePortrait size={logoSize} />,
   },
 ];
 
 const LoginPage = () => {
   return (
-    <div className="flex items-center justify-center md:p-36 bg-gray-800 min-h-screen">
+    <div className="flex items-center justify-center md:p-36 bg-gray-800 min-h-screen bg-gradient-to-b from-[#868f96] to-[#596164]">
       <div className="flex flex-col border items-center justify-center px-12 py-8 gap-4 bg-white  w-screen h-screen md:w-[500px] md:h-auto md:rounded-md">
         <img className="w-48" src="/bugbox.svg" alt="bugbox logo" />
-        <h1 className="text-4xl font-semibold =">Log in or sign up</h1>
-        <p className="text-gray-500 =">
+        <h1 className="text-4xl font-semibold text-center">
+          Log in or sign up
+        </h1>
+        <p className="text-gray-500 text-center">
           Use your email or other service to continue with us
         </p>
         {/* login options */}
         <div className="space-y-3 my-2 w-full text-lg">
           {options.map((option, index) => (
-            <LoginOption logo={option.logo} name={option.name} />
+            <LoginOption
+              key={index}
+              logo={option.logo}
+              optionName={option.optionName}
+              handleClick={option.handleClick}
+            />
           ))}
         </div>
       </div>
