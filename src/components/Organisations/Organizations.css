@@ -1,20 +1,17 @@
-.text-heading{
-    display: 'center';
-    font-size: xxx-large;
-    font-weight: 700;
-    padding-top: -10px;
-        background-color: #c3c6c6;
-    text-align: center;
-    padding: inherit;
+.text-heading {
+  display: "center";
+  font-size: xxx-large;
+  font-weight: 700;
+  background-color: #c3c6c6;
+  text-align: center;
+  padding: inherit;
 }
 .gallery-container {
-  position: relative;
   display: flex;
   justify-content: center;
 }
 
 .thumbnails {
-  position: absolute;
   bottom: 8px;
   display: flex;
   flex-direction: row;
