@@ -1,7 +1,6 @@
 import Hero from "./../components/Header/Header.jsx";
 import Navbar from "../../src/components/Navbar/Navbar.jsx";
 
-import "./../components/Organisations/Organizations.css";
 import Organizations from "./../components/Organisations/Organizations.jsx";
 import Comments from "./../components/Comments/Comments.jsx";
 import AccordionUsage from "./../../src/components/Accordian/Accordian.jsx";

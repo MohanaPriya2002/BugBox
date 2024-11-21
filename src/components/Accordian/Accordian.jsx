@@ -5,7 +5,7 @@ import AccordionDetails from "@mui/material/AccordionDetails";
 import ExpandMoreIcon from "@mui/icons-material/ExpandMore";
 import "./Accordian.css";
 
-export default function AccordionUsage() {
+export default function Accordian() {
   // Function to handle mouse hover
   const handleMouse = (id) => {
     document.getElementById(id).style.backgroundColor = "orange";

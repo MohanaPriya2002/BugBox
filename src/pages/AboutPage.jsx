@@ -1,7 +1,6 @@
 import Navbar from "../../src/components/Navbar/Navbar.jsx";
-import "./../components/Organisations/Organizations.css";
+
 import Robotics_kids from "./../images/Robotics_kids.jpg";
-import "./AboutPage.css";
 
 function AboutPage() {
   return (
