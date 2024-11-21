@@ -1,6 +1,6 @@
 import Hero from "./../components/Header/Header.jsx";
 import Navbar from "../../src/components/Navbar/Navbar.jsx";
-import "./../components/Imagelist/Imagelist.css";
+
 import "./../components/Organisations/Organizations.css";
 import Organizations from "./../components/Organisations/Organizations.jsx";
 import Comments from "./../components/Comments/Comments.jsx";
