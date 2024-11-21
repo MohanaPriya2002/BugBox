@@ -47,3 +47,43 @@ To get the BugBox project up and running on your local machine, follow these ste
 
    ```bash
    git clone https://github.com/your-username/bugbox.git
+ ```
+
+   Replace your-username with with the Github username.
+
+### 2. Navigate to the Project Directory
+
+After cloning the repository, navigate to the project directory using the `cd` command:
+
+```bash
+cd bugbox
+```
+### 3. Install Project Dependencies
+Using npm
+```bash
+npm install
+```
+Using yarn
+```bash
+yarn install
+```
+
+## Contributing
+
+Contributions are welcome! If you’d like to contribute to BugBox, please follow these steps:
+
+1. **Fork the repository.**
+2. **Create a new branch**:  
+   ```bash
+   git checkout -b feature-branch
+   ```
+3. **Make the changes**.
+4. **Commit your changes**:
+ ```bash
+   git commit -m 'Add new feature'
+   ```
+5. **Push to the branch**:
+```bash
+   git push origin feature-branch
+   ```
+6. **Open a Pull Request**
