@@ -6,23 +6,18 @@ import image4 from "./../../images/tech_school.svg";
 const Organizations = () => {
   return (
     <div>
-      <div className="text-heading pb-10">Partner Organizations</div>
-      <div class="gallery-container py-4">
-        <div class="thumbnails"></div>
-        <div class="slides">
-          <div>
-            <img src={image1} />
-          </div>
-          <div>
-            <img src={image2} />
-          </div>
-          <div>
-            <img src={image3} />
-          </div>
-          <div>
-            <img src={image4} />
-          </div>
-        </div>
+      <div className="text-3xl bg-black p-4 text-[#CDC8F6] font-bold">
+        Partner Organizations
+      </div>
+
+      <div className="flex justify-evenly p-4">
+        <img className="w-36" src={image1} />
+
+        <img className="w-36" src={image2} />
+
+        <img className="w-36" src={image3} />
+
+        <img className="w-36" src={image4} />
       </div>
     </div>
   );
