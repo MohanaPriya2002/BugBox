@@ -7,7 +7,7 @@ import image5 from "../../images/Image5.jpg";
 
 export default function ImageList() {
   return (
-    <div className="grid  md:grid-cols-2 gap-8 p-8 my-8 justify-center items-center ">
+    <div className="grid  md:grid-cols-2 gap-8 p-8 justify-center items-center ">
       <img className=" rounded-lg aspect-video mx-auto" src={image1} />
       <img className=" rounded-lg aspect-video mx-auto" src={image2} />
 
