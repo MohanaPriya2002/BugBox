@@ -3,7 +3,7 @@ import ImageList from "./../Imagelist/Imagelist";
 import { ReactTyped } from "react-typed";
 export default function Hero() {
   return (
-    <div>
+    <div className="bg-white">
       <div className="flex md:gap-6 gap-2 md:text-7xl text-4xl font-bold justify-center py-8 text-red-500">
         <p>We </p>
         <ReactTyped

@@ -37,14 +37,14 @@ import Navbar from "./components/Navbar/Navbar";
 
 const App = () => {
   return (
-    <>
+    <div>
       <Routes>
         <Route path="/" element={<LandingPage />} />
         <Route path="/about" element={<AboutPage />} />
         <Route path="/contact" element={<ContactPage />} />
         <Route path="/login" element={<LoginPage />} />
       </Routes>
-    </>
+    </div>
   );
 };
 
