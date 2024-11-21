@@ -2,7 +2,7 @@
 // import './App.css';
 // import button from './Button.jsx';
 // import ButtonUsage from './Button.jsx';
-// import Hero from './components/Header/Header.jsx';
+// import HelpHero from './components/NewHeader/Header.jsx';
 // import Navbar from './components/Navbar/Navbar.jsx'
 // import "./.././src/components/Imagelist/Imagelist.css"
 // import "./.././src/components/Organisations/Organizations.css"
@@ -26,23 +26,26 @@
 // }
 
 // export default App;
-import React from 'react'
-import LandingPage from './pages/LandingPage'
-import { Route, Routes } from 'react-router'
-import './App.css';
-import AboutPage from './pages/AboutPage';
-import ContactPage from './pages/ContactPage';
+import React from "react";
+import LandingPage from "./pages/LandingPage";
+import { Route, Routes } from "react-router-dom";
+import "./App.css";
+import AboutPage from "./pages/AboutPage";
+import ContactPage from "./pages/ContactPage";
+import LoginPage from "./pages/LoginPage";
+import Navbar from "./components/Navbar/Navbar";
 
 const App = () => {
   return (
+    <>
+      <Routes>
+        <Route path="/" element={<LandingPage />} />
+        <Route path="/about" element={<AboutPage />} />
+        <Route path="/contact" element={<ContactPage />} />
+        <Route path="/login" element={<LoginPage />} />
+      </Routes>
+    </>
+  );
+};
 
-    <Routes>
-    <Route path='/' element={<LandingPage />} />
-    <Route path='/about' element={<AboutPage/>} />
-    <Route path='/contact' element={<ContactPage/>}/>
-
-    </Routes>
-  )
-}
-
-export default App
+export default App;
