@@ -1,9 +1,6 @@
 import React, { useState } from "react";
 import Navbar from "../components/Navbar/Navbar";
-import Hero from "../components/Header/NewHeader";
-import Organizations from "../components/Organisations/Organizations";
-import Comments from "../components/Comments/Comments";
-import AccordionUsage from "../components/Accordian/Accordian";
+import { motion } from "motion/react";
 
 function ContactPage() {
   const [formData, setFormData] = useState({
@@ -37,15 +34,28 @@ function ContactPage() {
       {!messageSent && (
         <div>
           <div className="flex flex-col items-center justify-center gap-4 p-8 text-center">
-            <h1 className="text-4xl md:text-7xl font-bold">
+            <motion.h1
+              initial={{ x: -1000 }}
+              animate={{ x: 0 }}
+              transition={{ duration: 0.5 }}
+              className="text-4xl md:text-7xl font-bold"
+            >
               We would love to hear from you!
-            </h1>
-            <p className="text-[#9B9B9B] text-xl md:text-3xl">
+            </motion.h1>
+            <motion.p
+              initial={{ x: 1000 }}
+              animate={{ x: 0 }}
+              transition={{ duration: 0.5 }}
+              className="text-[#9B9B9B] text-xl md:text-3xl"
+            >
               We are here to provide you with all the support and resources you
               need. Let us know how we can assist!
-            </p>
+            </motion.p>
           </div>
-          <form
+          <motion.form
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            transition={{ duration: 1.5 }}
             onSubmit={handleSubmit}
             className="flex flex-col gap-4 justify-center items-center w-[100%] px-4 "
           >
@@ -99,7 +109,7 @@ function ContactPage() {
             >
               Send Message
             </button>
-          </form>
+          </motion.form>
         </div>
       )}
 
