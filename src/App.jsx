@@ -29,7 +29,6 @@
 import React from "react";
 import LandingPage from "./pages/LandingPage";
 import { Route, Routes } from "react-router-dom";
-import "./App.css";
 import AboutPage from "./pages/AboutPage";
 import ContactPage from "./pages/ContactPage";
 import LoginPage from "./pages/LoginPage";

@@ -64,7 +64,7 @@ function Navbar() {
       {/* mobile nav options */}
       <div
         className={`md:hidden font-semibold text-lg absolute bg-black transition-all duration-500 flex flex-col w-full   gap-8 min-h-screen z-50 py-8 ${
-          menuOpen ? "left-0" : "-left-[700px]"
+          menuOpen ? "left-0" : "-left-[1200px]"
         }`}
       >
         {navOptions.map((option, index) => (
