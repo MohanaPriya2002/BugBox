@@ -32,7 +32,7 @@ const Faq = () => {
   return (
     <>
       <div className="bg-black p-4">
-        <h1 className="text-[#C3DFC4] text-3xl font-bold">
+        <h1 className="text-[#C3DFC4] text-center text-3xl font-bold">
           Frequently Asked Questions
         </h1>
       </div>

@@ -6,7 +6,7 @@ import image4 from "./../../images/tech_school.svg";
 const Organizations = () => {
   return (
     <div className="bg-white">
-      <div className="text-3xl bg-black p-4 text-[#CDC8F6] font-bold">
+      <div className="text-3xl text-center bg-black p-4 text-[#CDC8F6] font-bold">
         Partner Organizations
       </div>
 
