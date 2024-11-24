@@ -19,7 +19,7 @@ const Faq = () => {
         "We want to bring decades of global engineering experience to help you inspire your students about possible careers of the future. We do this with application-based lessons, where students are empowered to use their creativity to solve real-world problems. Along the way, they also develop their communications skills, resilience and gain an understand for the cross-discipline nature of technology. It's not only for the smart kids who are good at maths!",
     },
     {
-      question: "an Bugbox help teachers with lesson planning?",
+      question: "Can Bugbox help teachers with lesson planning?",
       answer:
         "Yes! We have curriculum-aligned lesson plans on our Learn page and are publishing more. Check back often to see new lessons. Let us know if you have an idea for a lesson.",
     },
