@@ -15,6 +15,7 @@ To set up and run the BugBox project locally, you'll need the following tools in
 The BugBox repository is organized as follows to ensure a clean and maintainable codebase:
 
 - **src/components/**:
+
   - **Accordion**: A collapsible section used for organizing content into expandable panels. Ideal for FAQs or detailed information sections.
   - **Card**: A flexible container component used for displaying information in a structured and visually appealing manner. This component is highly reusable and can be customized through props to display different types of content such as reviews, educational tools, or resources.
   - **Comments**: A section dedicated to user feedback, allowing students and teachers to leave reviews and comments. This component is built upon the Card component to maintain consistency in design.
@@ -24,11 +25,13 @@ The BugBox repository is organized as follows to ensure a clean and maintainable
   - **Organisations**: A dedicated section for displaying logos and information about organizations that are affiliated with or use BugBox.
 
 - **src/pages/**:
+
   - **AboutPage**: Provides detailed information about BugBox, including its mission, history, and the story behind its creation.
   - **ContactPage**: Contains contact information and a form for users to reach out to the BugBox team with inquiries or support requests.
   - **LandingPage**: The main entry point of the website, designed to capture the attention of visitors and provide an overview of what BugBox offers. This page includes key elements like the hero section, introductory content, and calls to action.
 
 - **public/**:
+
   - **index.html**: The main HTML template used by the React application.
   - **images/**: Contains static images used throughout the website, such as logos, icons, and educational tool images.
   - **favicon.ico**: The favicon displayed in the browser tab.
@@ -47,7 +50,7 @@ To get the BugBox project up and running on your local machine, follow these ste
 
    ```bash
    git clone https://github.com/your-username/bugbox.git
-     ```
+   ```
 
    Replace your-username with with the Github username.
 
@@ -58,12 +61,17 @@ After cloning the repository, navigate to the project directory using the `cd` c
 ```bash
   cd bugbox
 ```
+
 ### 3. Install Project Dependencies
+
 Using npm
+
 ```bash
 npm install
 ```
+
 using yarn
+
 ```bash
 yarn install
 ```
@@ -73,17 +81,25 @@ yarn install
 Contributions are welcome! If you’d like to contribute to BugBox, please follow these steps:
 
 1. **Fork the repository.**
-2. **Create a new branch**:  
+2. **Create a new branch**:
    ```bash
    git checkout -b feature-branch
    ```
 3. **Make the changes**.
 4. **Commit your changes**:
- ```bash
-   git commit -m 'Add new feature'
-   ```
+
+```bash
+  git commit -m 'Add new feature'
+```
+
 5. **Push to the branch**:
+
 ```bash
    git push origin feature-branch
-   ```
+```
+
 6. **Open a Pull Request**
+
+## Project Styling
+
+To ensure readability, this project uses Tailwind and inline styles where tailwind classes are not adequate.
