@@ -1,22 +1,19 @@
 import Hero from "./../components/Header/Header.jsx";
 import Navbar from "../../src/components/Navbar/Navbar.jsx";
-import "./../components/Imagelist/Imagelist.css";
-import "./../components/Organisations/Organizations.css";
+
 import Organizations from "./../components/Organisations/Organizations.jsx";
 import Comments from "./../components/Comments/Comments.jsx";
-import AccordionUsage from "./../../src/components/Accordian/Accordian.jsx";
+
+import Faq from "../components/Faq/Faq.jsx";
 
 function LandingPage() {
   return (
-    <div className="App">
+    <div className="App bg-white">
       <Navbar />
       <Hero />
       <Organizations />
       <Comments />
-      <h2 className="mt-6" id="faq">
-        Frequently asked questions
-      </h2>
-      <AccordionUsage />
+      <Faq></Faq>
     </div>
   );
 }

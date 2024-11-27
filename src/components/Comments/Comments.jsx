@@ -1,5 +1,5 @@
 import React from "react";
-import "./Comments.css";
+
 import Card from "../Card/Card";
 const Comments = () => {
   const bgImage =
@@ -35,7 +35,7 @@ const Comments = () => {
     },
   ];
   return (
-    <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4">
+    <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-16 p-8 lg:px-16 bg-white">
       {comments.map((comment, index) => (
         <Card
           img={comment.img}

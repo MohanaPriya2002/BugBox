@@ -44,7 +44,7 @@ const options = [
 
 const LoginPage = () => {
   return (
-    <div className="flex items-center justify-center md:p-36 bg-gray-800 min-h-screen bg-gradient-to-b from-[#868f96] to-[#596164]">
+    <div className="flex items-center justify-center md:p-36 bg-gray-800 min-h-screen bg-gradient-to-b to-[#c03338] from-[#ff5412]">
       <div className="flex flex-col border items-center justify-center px-12 py-8 gap-4 bg-white  w-screen h-screen md:w-[500px] md:h-auto md:rounded-md">
         <img className="w-48" src="/bugbox.svg" alt="bugbox logo" />
         <h1 className="text-4xl font-semibold text-center">
