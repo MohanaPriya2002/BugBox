@@ -1,7 +1,8 @@
 import Navbar from "../../src/components/Navbar/Navbar.jsx";
 
 import Robotics_kids from "./../images/Robotics_kids.jpg";
-
+import { motion } from "motion/react"
+import "./AboutPage.css"
 function AboutPage() {
   return (
     <div className="App">
@@ -16,13 +17,16 @@ function AboutPage() {
         <div className="about-content">
           <div className="about-section">
             <div className="about-text">
-              <p className="about-title">
-                We are redefining <br />
-                <span style={{ color: "#516eba", fontWeight: "bold" }}>
+                <motion.div  initial={{ opacity: 0 }} 
+      animate={{ opacity: 1 }} 
+      transition={{ duration: 3 }} style={{display:"flex", justifyContent:"center"}}>
+<span style={{ color: "#516eba", fontWeight: "bold", fontSize:"90px", textAlign:"center", }}>
+                  We are redefining <br />
                   STEM education!
                 </span>
-              </p>
-              <div className="about-feature">
+                </motion.div>
+           
+              <div className="about-feature ml-36 mr-36"  >
                 <p className="highlight-text">
                   Born from a vision to{" "}
                   <strong>inspire a new generation of innovators</strong>, we’re
@@ -54,11 +58,10 @@ function AboutPage() {
                   software, and real-world challenges to unlock students'
                   potential and prepare them for emerging careers.
                 </p>
-                <div className="about-image">
+                <div className="about-image" >
                   <img
                     src={Robotics_kids}
                     alt="Kids working with robotics"
-                    className="robotics-img"
                     style={{
                       borderRadius: "10px",
                       boxShadow: "0px 10px 30px rgba(0, 0, 0, 0.1)",
