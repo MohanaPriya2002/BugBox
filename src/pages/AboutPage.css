@@ -37,13 +37,18 @@
   border-left: 4px solid #516eba;
   padding-left: 15px;
 }
-
 .about-image {
-  margin: 30px 0;
   display: flex;
   justify-content: center;
+  align-items: center;
+  margin-top: 20px;
 }
-
+.about-image img {
+  border-radius: 10px;
+  box-shadow: 0px 10px 30px rgba(0, 0, 0, 0.1);
+  width: 408px;
+  max-width: 100%;
+}
 .robotics-img {
       height: 293px;
     width: 221px;
