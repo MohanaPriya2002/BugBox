@@ -1,5 +1,4 @@
 import { Link } from "react-router-dom";
-
 import { IoIosMenu } from "react-icons/io";
 import { RxCross2 } from "react-icons/rx";
 import { useState } from "react";
@@ -26,6 +25,11 @@ function Navbar() {
       title: "Login",
       colour: "#FF5412",
     },
+    {
+      to: "/blogs", // New Blogs button
+      title: "Blogs",
+      colour: "#FFD700",
+    },
   ];
 
   const [menuOpen, setMenuOpen] = useState(false);
@@ -33,6 +37,7 @@ function Navbar() {
   const handleMenuOpen = () => {
     setMenuOpen(!menuOpen);
   };
+
   return (
     <>
       <div className="flex p-4 items-center bg-black justify-between ">
@@ -61,9 +66,10 @@ function Navbar() {
           ))}
         </div>
       </div>
+
       {/* mobile nav options */}
       <div
-        className={`md:hidden font-semibold text-lg absolute bg-black transition-all duration-500 flex flex-col w-full   gap-8 min-h-screen z-50 py-8 ${
+        className={`md:hidden font-semibold text-lg absolute bg-black transition-all duration-500 flex flex-col w-full gap-8 min-h-screen z-50 py-8 ${
           menuOpen ? "left-0" : "-left-[1200px]"
         }`}
       >
@@ -76,4 +82,5 @@ function Navbar() {
     </>
   );
 }
+
 export default Navbar;

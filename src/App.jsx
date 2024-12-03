@@ -28,11 +28,11 @@
 // export default App;
 import React from "react";
 import LandingPage from "./pages/LandingPage";
-import { Route, Routes } from "react-router-dom";
 import AboutPage from "./pages/AboutPage";
 import ContactPage from "./pages/ContactPage";
 import LoginPage from "./pages/LoginPage";
-import Navbar from "./components/Navbar/Navbar";
+import BlogsPage from "./pages/Blogs"; // Import the Blogs page
+import { Route, Routes } from "react-router-dom";
 
 const App = () => {
   return (
@@ -42,9 +42,11 @@ const App = () => {
         <Route path="/about" element={<AboutPage />} />
         <Route path="/contact" element={<ContactPage />} />
         <Route path="/login" element={<LoginPage />} />
+        <Route path="/blogs" element={<BlogsPage />} /> {/* New route */}
       </Routes>
     </div>
   );
 };
 
 export default App;
+
