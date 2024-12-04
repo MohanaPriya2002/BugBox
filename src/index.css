@@ -5,10 +5,10 @@
 body {
   margin: 0;
 
-  -webkit-font-smoothing: antialiased;
+  -webkit-font-smoothing: antialiased; 
   -moz-osx-font-smoothing: grayscale;
 }
 
-@tailwind base;
+@tailwind bse;
 @tailwind components;
 @tailwind utilities;
