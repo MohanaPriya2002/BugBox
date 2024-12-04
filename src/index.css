@@ -9,6 +9,6 @@ body {
   -moz-osx-font-smoothing: grayscale;
 }
 
-@tailwind bse;
+@tailwind base;
 @tailwind components;
 @tailwind utilities;
