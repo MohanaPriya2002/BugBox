@@ -1,13 +1,21 @@
-import React from "react";
+import React, { useState } from "react";
 import Navbar from "../components/Navbar/Navbar";
 import blogImage1 from "./../images/blogimage1.jpg";
 import blogImage2 from "./../images/blogimage2.jpg";
 import blogImage3 from "./../images/blogimage3.jpg";
 import blogImage4 from "./../images/blogimage4.jpg";
 import blogImage5 from "./../images/blogimage5.jpg";
-import "./Blogs.css"; 
+import "./Blogs.css";
 
 const BlogsPage = () => {
+  const [blogStates, setBlogStates] = useState([
+    { liked: false, saved: false },
+    { liked: false, saved: false },
+    { liked: false, saved: false },
+    { liked: false, saved: false },
+    { liked: false, saved: false },
+  ]);
+
   const blogs = [
     {
       heading: "Heading 1",
@@ -36,6 +44,18 @@ const BlogsPage = () => {
     },
   ];
 
+  const toggleLike = (index) => {
+    const updatedStates = [...blogStates];
+    updatedStates[index].liked = !updatedStates[index].liked;
+    setBlogStates(updatedStates);
+  };
+
+  const toggleSave = (index) => {
+    const updatedStates = [...blogStates];
+    updatedStates[index].saved = !updatedStates[index].saved;
+    setBlogStates(updatedStates);
+  };
+
   return (
     <>
       <Navbar />
@@ -47,6 +67,20 @@ const BlogsPage = () => {
               <h2 className="blog-title">{blog.heading}</h2>
               <img src={blog.image} alt={blog.heading} className="blog-image" />
               <p className="blog-content">{blog.content}</p>
+              <div className="blog-buttons">
+                <button
+                  className={`like-button ${blogStates[index].liked ? "active" : ""}`}
+                  onClick={() => toggleLike(index)}
+                >
+                  {blogStates[index].liked ? "Liked ❤️" : "Like"}
+                </button>
+                <button
+                  className={`save-button ${blogStates[index].saved ? "active" : ""}`}
+                  onClick={() => toggleSave(index)}
+                >
+                  {blogStates[index].saved ? "Saved ✔️" : "Save"}
+                </button>
+              </div>
             </div>
           ))}
         </div>
