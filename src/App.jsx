@@ -31,7 +31,8 @@ import LandingPage from "./pages/LandingPage";
 import AboutPage from "./pages/AboutPage";
 import ContactPage from "./pages/ContactPage";
 import LoginPage from "./pages/LoginPage";
-import BlogsPage from "./pages/Blogs"; // Import the Blogs page
+import BlogsPage from "./pages/Blogs";
+import Shop from "./pages/Shop";
 import { Route, Routes } from "react-router-dom";
 
 const App = () => {
@@ -42,11 +43,11 @@ const App = () => {
         <Route path="/about" element={<AboutPage />} />
         <Route path="/contact" element={<ContactPage />} />
         <Route path="/login" element={<LoginPage />} />
-        <Route path="/blogs" element={<BlogsPage />} /> {/* New route */}
+        <Route path="/blogs" element={<BlogsPage />} />
+        <Route path="/shop" element={<Shop />} />
       </Routes>
     </div>
   );
 };
 
 export default App;
-
