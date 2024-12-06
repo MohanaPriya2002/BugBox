@@ -6,14 +6,14 @@ const ShopFilter = () => {
     <>
       <div className="p-6 gap-4 flex border-black items-center justify-between">
         {/* filter */}
-        <div className="flex items-center gap-4 border border-black rounded-lg p-2 flex-1  md:flex-none cursor-pointer">
+        <div className="flex items-center gap-4 border border-black rounded-lg py-2 px-4 flex-1  md:flex-none cursor-pointer">
           <HiOutlineAdjustmentsHorizontal size={24} />
           <p className="text-xl">Filter</p>
         </div>
 
         {/* sort */}
         <select
-          className="outline-none p-2 border border-black rounded-lg md:flex-none flex-1 text-xl cursor-pointer"
+          className="outline-none py-2 px-4 border border-black rounded-lg md:flex-none flex-1 text-xl cursor-pointer"
           name="sort"
           id="sort"
         >

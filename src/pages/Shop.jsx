@@ -2,6 +2,10 @@ import React from "react";
 import Navbar from "../components/Navbar/Navbar";
 import bgImage from "../images/shop.jpg";
 import ShopFilter from "../components/ShopFilter.jsx/ShopFilter";
+import ShopItemPreview from "../components/ShopItemPreview/ShopItemPreview";
+
+//Dummy data for shop items
+import { shopItems } from "../DummyData";
 
 const Shop = () => {
   return (
@@ -17,8 +21,13 @@ const Shop = () => {
       </div>
 
       {/* filters */}
-      <div>
-        <ShopFilter />
+
+      <ShopFilter />
+
+      <div className="grid grid-cols-1 gap-x-4 md:grid-cols-3 p-4 md:p-8">
+        {shopItems.map((item, index) => (
+          <ShopItemPreview item={item} index={index} />
+        ))}
       </div>
     </>
   );
