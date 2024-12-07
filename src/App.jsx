@@ -34,6 +34,7 @@ import LoginPage from "./pages/LoginPage";
 import BlogsPage from "./pages/Blogs";
 import Shop from "./pages/Shop";
 import { Route, Routes } from "react-router-dom";
+import ShopItemDetailsPage from "./pages/ShopItemDetailsPage";
 
 const App = () => {
   return (
@@ -45,6 +46,7 @@ const App = () => {
         <Route path="/login" element={<LoginPage />} />
         <Route path="/blogs" element={<BlogsPage />} />
         <Route path="/shop" element={<Shop />} />
+        <Route path="/shop/:sku" element={<ShopItemDetailsPage />} />
       </Routes>
     </div>
   );
