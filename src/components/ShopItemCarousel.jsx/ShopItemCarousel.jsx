@@ -8,7 +8,7 @@ const ShopItemCarousel = ({ images }) => {
   };
   return (
     <>
-      <div className="flex flex-col">
+      <div className="flex flex-col p-4">
         {/* display current image */}
         <img className=" mb-4" src={images[selectedIndex]} alt="" />
 
