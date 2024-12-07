@@ -8,9 +8,13 @@ const ShopItemCarousel = ({ images }) => {
   };
   return (
     <>
-      <div className="flex flex-col p-4">
+      <div className="flex flex-col">
         {/* display current image */}
-        <img className=" mb-4" src={images[selectedIndex]} alt="" />
+        <img
+          className="max-w-[900px] aspect-video mb-4"
+          src={images[selectedIndex]}
+          alt=""
+        />
 
         {/* medium and larger screens */}
         <div className=" gap-4 hidden md:flex">

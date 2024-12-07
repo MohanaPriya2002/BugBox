@@ -4,6 +4,7 @@ import { shopItems } from "../DummyData";
 import Navbar from "../components/Navbar/Navbar";
 import ShopItemCarousel from "../components/ShopItemCarousel.jsx/ShopItemCarousel";
 import ShopItemDetails from "../components/ShopItemDetails.jsx/ShopItemDetails";
+import Accordian from "../components/Accordian/Accordian";
 
 const ShopItemDetailsPage = () => {
   const { sku } = useParams();
@@ -13,9 +14,27 @@ const ShopItemDetailsPage = () => {
     <div>
       <Navbar />
 
-      <div className="grid grid-cols-1 md:grid-cols-[1.2fr_1fr] gap-4">
-        <ShopItemCarousel images={item.images} />
-        <ShopItemDetails item={item} />
+      <div className="flex justify-center">
+        <div className="grid grid-cols-1 md:grid-cols-[1.5fr_1fr] gap-4 p-8 w-full max-w-[1800px]">
+          <ShopItemCarousel images={item.images} />
+          <ShopItemDetails item={item} />
+        </div>
+      </div>
+
+      <div className="p-8 ">
+        <Accordian
+          question="KEY FEATURES"
+          answer={item.features.map((feature, index) => (
+            <li className="my-4">{feature}</li>
+          ))}
+        />
+
+        <Accordian
+          question="WHAT'S IN THE BOX"
+          answer={item.inTheBox.map((item, index) => (
+            <li>{item}</li>
+          ))}
+        />
       </div>
     </div>
   );
