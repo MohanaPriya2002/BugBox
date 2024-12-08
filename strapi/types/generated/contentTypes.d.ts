@@ -473,6 +473,7 @@ export interface ApiAuthorAuthor extends Struct.CollectionTypeSchema {
 export interface ApiBlogBlog extends Struct.CollectionTypeSchema {
   collectionName: 'blogs';
   info: {
+    description: '';
     displayName: 'Blogs';
     pluralName: 'blogs';
     singularName: 'blog';
@@ -481,7 +482,9 @@ export interface ApiBlogBlog extends Struct.CollectionTypeSchema {
     draftAndPublish: true;
   };
   attributes: {
-    blogContent: Schema.Attribute.Blocks;
+    authorImg: Schema.Attribute.Media<'images' | 'files' | 'videos' | 'audios'>;
+    authorName: Schema.Attribute.String;
+    blogContent: Schema.Attribute.RichText;
     blogDesc: Schema.Attribute.String;
     blogTitle: Schema.Attribute.String;
     coverImg: Schema.Attribute.Media<'images' | 'files' | 'videos' | 'audios'>;
