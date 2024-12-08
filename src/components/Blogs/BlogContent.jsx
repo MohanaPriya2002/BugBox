@@ -1,6 +1,7 @@
 import React from 'react';
 import { useParams } from 'react-router-dom';
-import ReactMarkdown from 'react-markdown';
+import Markdown from 'react-markdown';
+
 
 const BlogContent = ({blogs}) => {
     console.log("Blog Content Page")
@@ -8,19 +9,17 @@ const BlogContent = ({blogs}) => {
     const {id}=useParams()
     console.log("ID")
     console.log(id)
-
+    let plainTextContent=""
     let blog={}
     if(blog){
             let arr = blogs.data.filter(blog=> blog.id === Number(id))
             blog=arr[0]
+            console.log(blog);
+
 
     }else{
         blog={}
     }
-
-    
-
-
     // const blogs=[
     //     {
     //         "id":1,
@@ -70,29 +69,20 @@ const BlogContent = ({blogs}) => {
                 <div className='col-span-2 '>
                     <img className='h-56 w-full object-cover' src={`http://localhost:1337${blog.coverImg.url}`} />
                     <h1 className='font-bold text-2xl my-1 pt-5'>{blog.blogTitle}</h1>
-                    <div className='pt-5'> <ReactMarkdown className='line-break'>{String(blog.blogContent)}</ReactMarkdown></div>
-
+                    <div className='pt-5'> <Markdown className='line-break'>{String(blog.blogContent)}</Markdown></div>
+                
                 </div>
-
                 <div className='items-center w-full bg-white rounded-xl drop-shadow-md py-5 max-h-[250px]'>
                     <div>
-                       {/* <img className='p-2 w-32 h-32 rounded-full mx-auto object-cover' src={`http://localhost:1337${blog.attributes.authorImg.data.attributes.url}`} /> */}
+                       <img className='p-2 w-32 h-32 rounded-full mx-auto object-cover' src={`http://localhost:1337${blog.authorImg.url}`} />
                         <h1 className='font-bold text-2xl text-center text-gray-900 pt-3'>{blog.authorName}</h1>
                         <p className='text-center text-gray-900 font-medium'>{blog.authorDesc}</p>
                     </div>
-
                 </div>
-
-
             </div>
 
         </div>
     </div>
-
-
-
-    
-
 
     // <div className='w-full pb-10 bg-[#f9f9f9]'>
     //     <div className='max-w-[1240px] mx-auto'>
