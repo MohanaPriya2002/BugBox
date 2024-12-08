@@ -26,7 +26,7 @@
 // }
 
 // export default App;
-import React from "react";
+import React, { useState } from "react";
 import LandingPage from "./pages/LandingPage";
 import AboutPage from "./pages/AboutPage";
 import ContactPage from "./pages/ContactPage";
@@ -35,8 +35,11 @@ import BlogsPage from "./pages/Blogs";
 import Shop from "./pages/Shop";
 import { Route, Routes } from "react-router-dom";
 import ShopItemDetailsPage from "./pages/ShopItemDetailsPage";
+import CartPage from "./pages/CartPage";
 
 const App = () => {
+  // cart will contain an array of shopItem objects this should be moved to context or Redux as application grows
+  const [cart, setCart] = useState([]);
   return (
     <div>
       <Routes>
@@ -46,7 +49,11 @@ const App = () => {
         <Route path="/login" element={<LoginPage />} />
         <Route path="/blogs" element={<BlogsPage />} />
         <Route path="/shop" element={<Shop />} />
-        <Route path="/shop/:sku" element={<ShopItemDetailsPage />} />
+        <Route
+          path="/shop/:sku"
+          element={<ShopItemDetailsPage setCart={setCart} cart={cart} />}
+        />
+        <Route path="/cart" element={<CartPage cart={cart} />} />
       </Routes>
     </div>
   );

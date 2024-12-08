@@ -10,6 +10,12 @@ function ShopNavbar() {
       title: "Home",
       colour: "#BBF5F8",
     },
+
+    {
+      to: "/shop",
+      title: "All Items",
+      colour: "#CDC8F6",
+    },
     {
       to: "/cart",
       title: "Cart",

@@ -8,8 +8,6 @@ import ShopItemPreview from "../components/ShopItemPreview/ShopItemPreview";
 import { shopItems } from "../DummyData";
 
 const Shop = () => {
-  // cart will contain an array of product SKUs
-  const [cart, setCart] = useState([]);
   return (
     <>
       <ShopNavbar />
