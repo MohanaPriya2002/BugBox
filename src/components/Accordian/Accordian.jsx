@@ -4,7 +4,7 @@ import { IoIosArrowForward } from "react-icons/io";
 const Accordian = ({ question, answer }) => {
   const [isOpen, setIsOpen] = useState(false);
   return (
-    <div className="text-left text-lg bg-white ">
+    <div className="text-left text-lg bg-white w-full">
       <div
         onClick={() => setIsOpen(!isOpen)}
         className=" justify-between border  border-black items-center px-6 cursor-pointer"

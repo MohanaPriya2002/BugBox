@@ -1,16 +1,18 @@
-import React from "react";
-import Navbar from "../components/Navbar/Navbar";
+import React, { useState } from "react";
+import ShopNavbar from "../components/ShopNavbar/ShopNavbar";
 import bgImage from "../images/shop.jpg";
-import ShopFilter from "../components/ShopFilter.jsx/ShopFilter";
+import ShopFilter from "../components/ShopFilter/ShopFilter";
 import ShopItemPreview from "../components/ShopItemPreview/ShopItemPreview";
 
 //Dummy data for shop items
 import { shopItems } from "../DummyData";
 
 const Shop = () => {
+  // cart will contain an array of product SKUs
+  const [cart, setCart] = useState([]);
   return (
     <>
-      <Navbar />
+      <ShopNavbar />
 
       {/* header */}
       <div

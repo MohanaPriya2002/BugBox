@@ -1,10 +1,11 @@
 import React from "react";
 import { useParams } from "react-router";
 import { shopItems } from "../DummyData";
-import Navbar from "../components/Navbar/Navbar";
+
 import ShopItemCarousel from "../components/ShopItemCarousel.jsx/ShopItemCarousel";
 import ShopItemDetails from "../components/ShopItemDetails.jsx/ShopItemDetails";
 import Accordian from "../components/Accordian/Accordian";
+import ShopNavbar from "../components/ShopNavbar/ShopNavbar";
 
 const ShopItemDetailsPage = () => {
   const { sku } = useParams();
@@ -12,7 +13,7 @@ const ShopItemDetailsPage = () => {
   const item = shopItems.find((item) => item.SKU === sku);
   return (
     <div>
-      <Navbar />
+      <ShopNavbar />
 
       <div className="flex justify-center">
         <div className="grid grid-cols-1 md:grid-cols-[1.5fr_1fr] gap-4 p-8 w-full max-w-[1800px]">
@@ -21,7 +22,7 @@ const ShopItemDetailsPage = () => {
         </div>
       </div>
 
-      <div className="p-8 ">
+      <div className="p-12 ">
         <Accordian
           question="KEY FEATURES"
           answer={item.features.map((feature, index) => (
