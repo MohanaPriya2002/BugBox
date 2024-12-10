@@ -1,5 +1,6 @@
 import React, { useState } from "react";
 import Navbar from "../components/Navbar/Navbar";
+import Footer from "../components/Footer/Footer";
 import blogImage1 from "./../images/blogimage1.jpg";
 import blogImage2 from "./../images/blogimage2.jpg";
 import blogImage3 from "./../images/blogimage3.jpg";
@@ -20,27 +21,32 @@ const BlogsPage = () => {
     {
       heading: "Heading 1",
       image: blogImage1,
-      content: "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Proin tristique ligula quis justo feugiat cursus.",
+      content:
+        "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Proin tristique ligula quis justo feugiat cursus.",
     },
     {
       heading: "Heading 2",
       image: blogImage2,
-      content: "Pellentesque habitant morbi tristique senectus et netus et malesuada fames ac turpis egestas.",
+      content:
+        "Pellentesque habitant morbi tristique senectus et netus et malesuada fames ac turpis egestas.",
     },
     {
       heading: "Heading 3",
       image: blogImage3,
-      content: "Ut quis sapien eget urna posuere facilisis. Integer sed sapien sed odio interdum luctus.",
+      content:
+        "Ut quis sapien eget urna posuere facilisis. Integer sed sapien sed odio interdum luctus.",
     },
     {
       heading: "Heading 4",
       image: blogImage4,
-      content: "Curabitur sit amet magna lacinia, vulputate ipsum vel, tincidunt eros. Donec a arcu in leo hendrerit fringilla.",
+      content:
+        "Curabitur sit amet magna lacinia, vulputate ipsum vel, tincidunt eros. Donec a arcu in leo hendrerit fringilla.",
     },
     {
       heading: "Heading 5",
       image: blogImage5,
-      content: "Fusce dapibus, tellus ac cursus commodo, tortor mauris condimentum nibh, ut fermentum massa justo sit amet risus.",
+      content:
+        "Fusce dapibus, tellus ac cursus commodo, tortor mauris condimentum nibh, ut fermentum massa justo sit amet risus.",
     },
   ];
 
@@ -85,6 +91,7 @@ const BlogsPage = () => {
           ))}
         </div>
       </div>
+      <Footer />
     </>
   );
 };

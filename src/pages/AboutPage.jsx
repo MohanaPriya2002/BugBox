@@ -1,8 +1,9 @@
 import Navbar from "../../src/components/Navbar/Navbar.jsx";
+import Footer from "../components/Footer/Footer.jsx";
 
 import Robotics_kids from "./../images/Robotics_kids.jpg";
-import { motion } from "motion/react"
-import "./AboutPage.css"
+import { motion } from "motion/react";
+import "./AboutPage.css";
 function AboutPage() {
   return (
     <div className="App">
@@ -17,16 +18,26 @@ function AboutPage() {
         <div className="about-content">
           <div className="about-section">
             <div className="about-text">
-                <motion.div  initial={{ opacity: 0 }} 
-      animate={{ opacity: 1 }} 
-      transition={{ duration: 3 }} style={{display:"flex", justifyContent:"center"}}>
-<span style={{ color: "#516eba", fontWeight: "bold", fontSize:"90px", textAlign:"center", }}>
+              <motion.div
+                initial={{ opacity: 0 }}
+                animate={{ opacity: 1 }}
+                transition={{ duration: 3 }}
+                style={{ display: "flex", justifyContent: "center" }}
+              >
+                <span
+                  style={{
+                    color: "#516eba",
+                    fontWeight: "bold",
+                    fontSize: "90px",
+                    textAlign: "center",
+                  }}
+                >
                   We are redefining <br />
                   STEM education!
                 </span>
-                </motion.div>
-           
-              <div className="about-feature ml-36 mr-36"  >
+              </motion.div>
+
+              <div className="about-feature ml-36 mr-36">
                 <p className="highlight-text">
                   Born from a vision to{" "}
                   <strong>inspire a new generation of innovators</strong>, we’re
@@ -58,7 +69,7 @@ function AboutPage() {
                   software, and real-world challenges to unlock students'
                   potential and prepare them for emerging careers.
                 </p>
-                <div className="about-image" >
+                <div className="about-image">
                   <img
                     src={Robotics_kids}
                     alt="Kids working with robotics"
@@ -112,6 +123,7 @@ function AboutPage() {
           </div>
         </div>
       </div>
+      <Footer />
     </div>
   );
 }
