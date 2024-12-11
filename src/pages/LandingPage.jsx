@@ -1,5 +1,6 @@
 import Hero from "./../components/Header/Header.jsx";
 import Navbar from "../../src/components/Navbar/Navbar.jsx";
+import Footer from "../components/Footer/Footer.jsx";
 
 import Organizations from "./../components/Organisations/Organizations.jsx";
 import Comments from "./../components/Comments/Comments.jsx";
@@ -14,6 +15,7 @@ function LandingPage() {
       <Organizations />
       <Comments />
       <Faq></Faq>
+      <Footer />
     </div>
   );
 }
