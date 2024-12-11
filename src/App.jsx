@@ -31,7 +31,8 @@ import LandingPage from "./pages/LandingPage";
 import AboutPage from "./pages/AboutPage";
 import ContactPage from "./pages/ContactPage";
 import LoginPage from "./pages/LoginPage";
-
+import Blogs from "./components/Blogs/Blogs";
+import BlogContentPage from "./components/Blogs/Blogs"
 import BlogsPage from "./pages/Blogs";
 import Shop from "./pages/Shop";
 import { Route, Routes } from "react-router-dom";
