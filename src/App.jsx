@@ -26,18 +26,23 @@
 // }
 
 // export default App;
-import React from "react";
+import React, { useState } from "react";
 import LandingPage from "./pages/LandingPage";
 import AboutPage from "./pages/AboutPage";
 import ContactPage from "./pages/ContactPage";
 import LoginPage from "./pages/LoginPage";
-import BlogsPage from "./pages/Blogs"; // Import the Blogs page
-import BlogContentPage from "./pages/BlogContentPage"
-import { Route, Routes } from "react-router-dom";
-import Blogs from "./components/Blogs/Blogs";
 
+import BlogsPage from "./pages/Blogs";
+import Shop from "./pages/Shop";
+import { Route, Routes } from "react-router-dom";
+import ShopItemDetailsPage from "./pages/ShopItemDetailsPage";
+import CartPage from "./pages/CartPage";
 import useFetch from "./hooks/useFetch";
 const App = () => {
+
+  // cart will contain an array of shopItem objects this should be moved to context or Redux as application grows
+  const [cart, setCart] = useState([]);
+
 let {loading,data,error} = useFetch('http://localhost:1337/api/blogs?populate=*')
 if(loading) return <p>Loading..</p>
 if(error) return <p>Error..</p>
@@ -50,13 +55,22 @@ if(error) return <p>Error..</p>
         <Route path="/about" element={<AboutPage />} />
         <Route path="/contact" element={<ContactPage />} />
         <Route path="/login" element={<LoginPage />} />
+
+        <Route path="/blogs" element={<BlogsPage />} />
+        <Route path="/shop" element={<Shop />} />
+        <Route
+          path="/shop/:sku"
+          element={<ShopItemDetailsPage setCart={setCart} cart={cart} />}
+        />
+        <Route path="/cart" element={<CartPage cart={cart} />} />
+
         {/* <Route path="/blogs" element={<BlogsPage />} /> New route */}
         <Route path="/blogs" element={<Blogs blogs={data?data:""}/>} /> 
         <Route path='/blog/:id' element={<BlogContentPage blogs={data?data:""}/>}></Route>
+
       </Routes>
     </div>
   );
 };
 
 export default App;
-
