@@ -76,6 +76,18 @@ using yarn
 yarn install
 ```
 
+### 3. Start the Strapi server
+
+Before running the BugBox application, you must start the local server for Strapi. Navigate to the Strapi folder and run the command:
+
+```bash
+cd .\strapi\
+```
+
+```bash
+npm run develop
+```
+
 ## Contributing
 
 Contributions are welcome! If you’d like to contribute to BugBox, please follow these steps:
