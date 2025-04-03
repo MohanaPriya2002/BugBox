@@ -11,6 +11,7 @@ const ShopItemDetailsPage = ({ setCart, cart }) => {
   const { sku } = useParams();
 
   const item = shopItems.find((item) => item.SKU === sku);
+
   return (
     <div>
       <ShopNavbar />
@@ -22,19 +23,29 @@ const ShopItemDetailsPage = ({ setCart, cart }) => {
         </div>
       </div>
 
-      <div className="p-12 ">
+      <div className="p-12">
         <Accordian
           question="KEY FEATURES"
-          answer={item.features.map((feature, index) => (
-            <li className="my-4">{feature}</li>
-          ))}
+          answer={
+            <ul>
+              {item.features.map((feature, index) => (
+                <li key={`feature-${index}`} className="my-4">
+                  {feature}
+                </li>
+              ))}
+            </ul>
+          }
         />
 
         <Accordian
           question="WHAT'S IN THE BOX"
-          answer={item.inTheBox.map((item, index) => (
-            <li>{item}</li>
-          ))}
+          answer={
+            <ul>
+              {item.inTheBox.map((boxItem, index) => (
+                <li key={`box-${index}`}>{boxItem}</li>
+              ))}
+            </ul>
+          }
         />
       </div>
     </div>

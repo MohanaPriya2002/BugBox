@@ -75,13 +75,17 @@ const BlogsPage = () => {
               <p className="blog-content">{blog.content}</p>
               <div className="blog-buttons">
                 <button
-                  className={`like-button ${blogStates[index].liked ? "active" : ""}`}
+                  className={`like-button ${
+                    blogStates[index].liked ? "active" : ""
+                  }`}
                   onClick={() => toggleLike(index)}
                 >
                   {blogStates[index].liked ? "Liked ❤️" : "Like"}
                 </button>
                 <button
-                  className={`save-button ${blogStates[index].saved ? "active" : ""}`}
+                  className={`save-button ${
+                    blogStates[index].saved ? "active" : ""
+                  }`}
                   onClick={() => toggleSave(index)}
                 >
                   {blogStates[index].saved ? "Saved ✔️" : "Save"}
