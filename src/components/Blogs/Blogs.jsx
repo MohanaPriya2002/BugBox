@@ -1,8 +1,8 @@
-import React from "react";
+import React, { useState } from "react";
 import { Link } from "react-router-dom";
 import Navbar from "../Navbar/Navbar";
-import { FiHeart } from "react-icons/fi";
-import { useState } from "react";
+import { FiHeart, FiSearch } from "react-icons/fi";
+import { motion } from "framer-motion";
 
 import blogImage1 from "../../images/blogimage1.jpg";
 import blogImage2 from "../../images/blogimage2.jpg";
@@ -13,7 +13,8 @@ import blogImage5 from "../../images/blogimage5.jpg";
 const Blogs = () => {
   const [likes, setLikes] = useState({});
   const [likedPosts, setLikedPosts] = useState(new Set());
-  //   backend needed
+  const [query, setQuery] = useState("");
+
   const handleLikes = (id) => {
     if (likedPosts.has(id)) {
       setLikes((prevLikes) => ({
@@ -33,6 +34,7 @@ const Blogs = () => {
       setLikedPosts((prev) => new Set(prev).add(id));
     }
   };
+
   const blogs = [
     {
       id: 1,
@@ -76,22 +78,44 @@ const Blogs = () => {
     },
   ];
 
+  const filteredBlogs = blogs.filter(
+    (blog) =>
+      blog.heading.toLowerCase().includes(query.toLowerCase()) ||
+      blog.content.toLowerCase().includes(query.toLowerCase())
+  );
+
   return (
     <>
       <Navbar />
-      <div className="w-full bg-[#f9f9f9] py-[50px]">
+      <div className="w-full bg-[#f9f9f9] py-[50px] min-h-screen">
         <div className="max-w-[1240px] mx-auto">
-          <div className="grid lg:grid-cols-3 md:grid-cols-2 sm:grid-cols-2 ss:grid-cols-1 gap-8 px-4 text-black">
-            {blogs.map((blog) => (
-              <Link key={blog.id} to={`/blog/${blog.id}`}>
-                <div className="bg-white rounded-xl overflow-hidden drop-shadow-md">
+          <div className="flex justify-center items-center mb-10 px-4">
+            <div className="relative w-full md:w-1/2">
+              <input
+                type="text"
+                value={query}
+                onChange={(e) => setQuery(e.target.value)}
+                placeholder="Search blogs..."
+                className="w-full p-3 pl-10 rounded-md border border-gray-300 focus:border-[#f15a29] focus:ring-2 focus:ring-[#f15a29] outline-none shadow-sm"
+              />
+              <FiSearch className="absolute left-3 top-1/2 -translate-y-1/2 text-[#f15a29] text-2xl" />
+            </div>
+          </div>
+          <div className="grid lg:grid-cols-3 md:grid-cols-2 sm:grid-cols-2 grid-cols-1 gap-8 px-4 text-black">
+            {filteredBlogs.map((blog) => (
+              <motion.div
+                whileHover={{ scale: 1.02 }}
+                transition={{ duration: 0.1 }}
+                className="bg-white rounded-xl overflow-hidden shadow hover:shadow-lg transition-all"
+              >
+                <Link to={`/blog/${blog.id}`}>
                   <img
                     className="h-56 w-full object-cover"
                     src={blog.image}
                     alt={blog.heading}
                   />
-                  <div className="flex justify-between pt-4 px-5 text-[#F15A29]">
-                    <div className="flex pt-4 pb-1">
+                  <div className="flex justify-between items-center pt-4 px-5 text-[#F15A29] text-sm">
+                    <div className="flex items-center">
                       <button
                         onClick={(e) => {
                           e.preventDefault();
@@ -108,18 +132,20 @@ const Blogs = () => {
                           }`}
                         />
                       </button>
-                      <span className="ml-2">{likes[blog.id] || 0}</span>
+                      <span className="ml-2 text-black font-medium">
+                        {likes[blog.id] || 0}
+                      </span>
                     </div>
-                    <div className="pt-4 ">{blog.publishedAt}</div>
+                    <div>{blog.publishedAt}</div>
                   </div>
-                  <div className="pt-1 px-8 pb-8">
-                    <h3 className="font-bold text-2xl my-1">{blog.heading}</h3>
-                    <p className="text-gray-600 text-xl line-clamp-2">
+                  <div className="pt-1 px-6 pb-6">
+                    <h3 className="font-bold text-xl my-2">{blog.heading}</h3>
+                    <p className="text-gray-600 text-base line-clamp-2">
                       {blog.content}
                     </p>
                   </div>
-                </div>
-              </Link>
+                </Link>
+              </motion.div>
             ))}
           </div>
         </div>
