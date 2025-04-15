@@ -1,0 +1,104 @@
+import React, { useState } from "react";
+import axios from "axios";
+import { useNavigate } from "react-router-dom";
+
+const NewPostForm = () => {
+  const navigate = useNavigate();
+  const [formData, setFormData] = useState({
+    heading: "",
+    image: "",
+    content: "",
+    publishedAt: new Date().toISOString().split("T")[0], // 오늘 날짜
+  });
+
+  const handleChange = (e) => {
+    setFormData({ ...formData, [e.target.name]: e.target.value });
+  };
+
+  const handleSubmit = async (e) => {
+    e.preventDefault();
+    const newPost = {
+      heading: formData.heading,
+      image: formData.image,
+      content: formData.content,
+      publishedAt: formData.publishedAt,
+    };
+
+    console.log("Submitting post:", newPost);
+
+    try {
+      await axios.post("http://localhost:5001/api/posts", formData);
+      alert("Post saved!");
+      navigate("/blogs");
+    } catch (err) {
+      console.error("Error saving post:", err);
+      alert("Error saving post");
+    }
+  };
+
+  return (
+    <div className="min-h-screen bg-[#f9f9f9] pt-20 px-4 flex justify-center">
+      <form
+        onSubmit={handleSubmit}
+        className="bg-white shadow-md rounded px-8 pt-6 pb-8 w-full max-w-xl"
+      >
+        <h1 className="text-2xl font-bold mb-4 text-center">
+          Create New Blog Post
+        </h1>
+
+        <label className="block mb-2 text-gray-700 font-semibold">Title</label>
+        <input
+          name="heading"
+          type="text"
+          value={formData.heading}
+          onChange={handleChange}
+          className="w-full p-2 border border-gray-300 rounded mb-4"
+          required
+        />
+
+        <label className="block mb-2 text-gray-700 font-semibold">
+          Image URL
+        </label>
+        <input
+          name="image"
+          type="text"
+          value={formData.image}
+          onChange={handleChange}
+          className="w-full p-2 border border-gray-300 rounded mb-4"
+        />
+
+        <label className="block mb-2 text-gray-700 font-semibold">
+          Content
+        </label>
+        <textarea
+          name="content"
+          value={formData.content}
+          onChange={handleChange}
+          className="w-full p-2 border border-gray-300 rounded mb-4"
+          rows={6}
+          required
+        ></textarea>
+
+        <label className="block mb-2 text-gray-700 font-semibold">
+          Publish Date
+        </label>
+        <input
+          name="publishedAt"
+          type="date"
+          value={formData.publishedAt}
+          onChange={handleChange}
+          className="w-full p-2 border border-gray-300 rounded mb-4"
+        />
+
+        <button
+          type="submit"
+          className="w-full bg-[#f15a29] text-white py-2 px-4 rounded hover:bg-[#e14b1f]"
+        >
+          Submit Post
+        </button>
+      </form>
+    </div>
+  );
+};
+
+export default NewPostForm;

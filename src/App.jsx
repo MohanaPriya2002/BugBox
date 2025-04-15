@@ -1,6 +1,6 @@
 import React, { useState } from "react";
 import { Route, Routes } from "react-router-dom";
-
+import PostForm from "./pages/PostForm";
 import LandingPage from "./pages/LandingPage";
 import AboutPage from "./pages/AboutPage";
 import ContactPage from "./pages/ContactPage";
@@ -15,7 +15,6 @@ import useFetch from "./hooks/useFetch";
 
 const App = () => {
   const [cart, setCart] = useState([]);
-  // const { data } = useFetch("http://localhost:1337/api/blogs?populate=*");
 
   return (
     <div>
@@ -36,6 +35,7 @@ const App = () => {
           path="/blog/:id"
           element={<BlogContentPage blogs={{ data: [] }} />}
         />
+        <Route path="/new-post" element={<PostForm />} />
       </Routes>
     </div>
   );
