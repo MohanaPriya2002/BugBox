@@ -74,6 +74,7 @@ const Blogs = () => {
               >
                 <Link to={`/blog/${blog.id}`}>
                   <img
+                    key={blog.id}
                     className="h-56 w-full object-cover"
                     src={blog.image}
                     alt={blog.heading}

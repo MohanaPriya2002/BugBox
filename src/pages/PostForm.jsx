@@ -8,7 +8,7 @@ const NewPostForm = () => {
     heading: "",
     image: "",
     content: "",
-    publishedAt: new Date().toISOString().split("T")[0], // 오늘 날짜
+    publishedAt: new Date().toISOString().split("T")[0],
   });
 
   const handleChange = (e) => {
