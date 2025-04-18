@@ -9,6 +9,7 @@ const NewPostForm = () => {
     image: "",
     content: "",
     publishedAt: new Date().toISOString().split("T")[0],
+    likes: 0,
   });
 
   const handleChange = (e) => {
@@ -22,6 +23,7 @@ const NewPostForm = () => {
       image: formData.image,
       content: formData.content,
       publishedAt: formData.publishedAt,
+      likes: formData.likes,
     };
 
     console.log("Submitting post:", newPost);

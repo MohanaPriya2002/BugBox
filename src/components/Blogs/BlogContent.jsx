@@ -6,21 +6,18 @@ const BlogContent = () => {
   const { id } = useParams();
   const [blog, setBlog] = useState(null);
   const [loading, setLoading] = useState(true);
-  const [error, setError] = useState(true);
+  const [error, setError] = useState(false);
 
   useEffect(() => {
     window.scrollTo(0, 0);
-
+    console.log("Current blog ID:", id);
     axios
-      .get("http://localhost:5001/api/posts")
+
+      .get(`http://localhost:5001/api/posts/${id}`)
       .then((res) => {
-        const found = res.data.find((post) => post.id === Number(id));
-        if (found) {
-          setBlog(found);
-        } else {
-          setError(true);
-        }
-        console.log("found");
+        console.log("succeeded in fetching blog");
+
+        setBlog(res.data);
       })
       .catch((err) => {
         console.log("Failed to fetch blog:", err);
@@ -46,12 +43,12 @@ const BlogContent = () => {
       <div className="max-w-[720px] mx-auto px-4 text-center">
         <img
           className="h-64 w-full object-cover rounded-xl mb-6"
-          srcr={blog.img}
+          src={blog.image}
           alt={blog.heading}
         />
         <h1 className="font-bold text-3xl mb-2">{blog.heading}</h1>
         <p className="text-gray-500 text-sm mb-6">
-          Published on {blog.publishedDate}
+          Published on {blog.publishedAt}
         </p>
         <p className="text-lg leading-relaxed text-gray-800">{blog.content}</p>
       </div>

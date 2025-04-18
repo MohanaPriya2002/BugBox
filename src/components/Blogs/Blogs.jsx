@@ -31,6 +31,7 @@ const Blogs = () => {
       setLikedPosts((prev) => {
         const updated = new Set(prev);
         updated.delete(id);
+
         return updated;
       });
     } else {
@@ -41,6 +42,16 @@ const Blogs = () => {
       setLikedPosts((prev) => new Set(prev).add(id));
     }
   };
+
+  useEffect(() => {
+    axios
+      .get("http://localhost:5001/api/posts")
+      .then((res) => {
+        console.log("Fetched blogs:", res.data);
+        setBlogs(res.data);
+      })
+      .catch((err) => console.log("Error loading blogs:", err));
+  }, []);
 
   const filteredBlogs = blogs.filter(
     (blog) =>
@@ -68,13 +79,13 @@ const Blogs = () => {
           <div className="grid lg:grid-cols-3 md:grid-cols-2 sm:grid-cols-2 grid-cols-1 gap-8 px-4 text-black">
             {filteredBlogs.map((blog) => (
               <motion.div
+                key={blog.id}
                 whileHover={{ scale: 1.02 }}
                 transition={{ duration: 0.1 }}
                 className="bg-white rounded-xl overflow-hidden shadow hover:shadow-lg transition-all"
               >
                 <Link to={`/blog/${blog.id}`}>
                   <img
-                    key={blog.id}
                     className="h-56 w-full object-cover"
                     src={blog.image}
                     alt={blog.heading}
