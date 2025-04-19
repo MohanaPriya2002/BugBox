@@ -16,24 +16,30 @@ const NewPostForm = () => {
     setFormData({ ...formData, [e.target.name]: e.target.value });
   };
 
+  const handelImgChange = (e) => {
+    setFormData({ ...formData, image: e.target.files[0] });
+  };
+
   const handleSubmit = async (e) => {
     e.preventDefault();
-    const newPost = {
-      heading: formData.heading,
-      image: formData.image,
-      content: formData.content,
-      publishedAt: formData.publishedAt,
-      likes: formData.likes,
-    };
 
-    console.log("Submitting post:", newPost);
+    const postData = new FormData();
+    postData.append("heading", formData.heading);
+    postData.append("image", formData.image);
+    postData.append("content", formData.content);
+    postData.append("publishedAt", formData.publishedAt);
+    postData.append("likes", formData.likes);
 
     try {
-      await axios.post("http://localhost:5001/api/posts", formData);
+      await axios.post("http://localhost:5001/api/posts", postData, {
+        headers: {
+          "Content-Type": "multipart/form-data",
+        },
+      });
       alert("Post saved!");
       navigate("/blogs");
     } catch (err) {
-      console.error("Error saving post:", err);
+      console.log("Error saving post:", err);
       alert("Error saving post");
     }
   };
@@ -59,13 +65,13 @@ const NewPostForm = () => {
         />
 
         <label className="block mb-2 text-gray-700 font-semibold">
-          Image URL
+          Upload the image
         </label>
         <input
           name="image"
-          type="text"
-          value={formData.image}
-          onChange={handleChange}
+          type="file"
+          accept="image/*"
+          onChange={handelImgChange}
           className="w-full p-2 border border-gray-300 rounded mb-4"
         />
 

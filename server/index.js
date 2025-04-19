@@ -4,6 +4,8 @@ const cors = require("cors");
 const bodyParser = require("body-parser");
 const app = express();
 const PORT = 5001;
+const multer = require("multer");
+const path = require("path");
 
 app.use(
   cors({
@@ -12,6 +14,19 @@ app.use(
   })
 );
 app.use(bodyParser.json());
+app.use("/uploads", express.static("uploads"));
+
+const storage = multer.diskStorage({
+  destination: (req, file, cb) => {
+    cb(null, "uploads/");
+  },
+  filename: (req, file, cb) => {
+    const uniqueName = `${Date.now()}-${file.originalname}`;
+    cb(null, uniqueName);
+  },
+});
+
+const upload = multer({ storage });
 
 app.get("/api/posts", (req, res) => {
   fs.readFile("posts.json", "utf-8", (err, data) => {
@@ -23,8 +38,14 @@ app.get("/api/posts", (req, res) => {
 app.get("/", (req, res) => {
   res.send("Server is working!");
 });
-app.post("/api/posts", (req, res) => {
-  const newPost = req.body;
+app.post("/api/posts", upload.single("image"), (req, res) => {
+  const newPost = {
+    heading: req.body.heading,
+    image: req.file ? `/uploads/${req.file.filename}` : "",
+    content: req.body.content,
+    publishedAt: req.body.publishedAt,
+    likes: Number(req.body.likes) || 0,
+  };
   // automatic id generation
   fs.readFile("posts.json", "utf-8", (err, data) => {
     const posts = err ? [] : JSON.parse(data || "[]");
@@ -55,6 +76,12 @@ app.get("/api/posts/:id", (req, res) => {
     } else {
       res.status(404).send("Post not found");
     }
+  });
+});
+
+app.put("/api/posts/:id/likes", (req, res) => {
+  fs.readFile("posts.json", "utf-8", (err, data) => {
+    if (err) return res.status(500).send("Error incresing the number of likes");
   });
 });
 

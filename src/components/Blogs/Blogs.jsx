@@ -87,9 +87,10 @@ const Blogs = () => {
                 <Link to={`/blog/${blog.id}`}>
                   <img
                     className="h-56 w-full object-cover"
-                    src={blog.image}
+                    src={`http://localhost:5001${blog.image}`}
                     alt={blog.heading}
                   />
+
                   <div className="flex justify-between items-center pt-4 px-5 text-[#F15A29] text-sm">
                     <div className="flex items-center">
                       <button

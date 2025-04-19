@@ -12,7 +12,6 @@ const BlogContent = () => {
     window.scrollTo(0, 0);
     console.log("Current blog ID:", id);
     axios
-
       .get(`http://localhost:5001/api/posts/${id}`)
       .then((res) => {
         console.log("succeeded in fetching blog");
@@ -43,7 +42,7 @@ const BlogContent = () => {
       <div className="max-w-[720px] mx-auto px-4 text-center">
         <img
           className="h-64 w-full object-cover rounded-xl mb-6"
-          src={blog.image}
+          src={`http://localhost:5001${blog.image}`}
           alt={blog.heading}
         />
         <h1 className="font-bold text-3xl mb-2">{blog.heading}</h1>
