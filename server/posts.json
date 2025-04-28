@@ -14,5 +14,13 @@
     "content": "Test2",
     "publishedAt": "2025-04-19",
     "likes": 0
+  },
+  {
+    "id": 3,
+    "heading": "Test 3",
+    "image": "/uploads/1745133298993-download (2).jpeg",
+    "content": "Test 3",
+    "publishedAt": "2025-04-20",
+    "likes": 0
   }
 ]

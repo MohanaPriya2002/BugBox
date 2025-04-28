@@ -6,6 +6,29 @@ const app = express();
 const PORT = 5001;
 const multer = require("multer");
 const path = require("path");
+const http = require("http");
+const { Server } = require("socket.io");
+
+const server= http.createServer(app);
+const io=new Server(server,{
+  cors:{
+    origin: "*",
+    methods: ["GET", "POST"],
+  }
+})
+
+io.on("connection", (socket) => {
+  console.log("A user connected:", socket.id);
+
+  socket.on("like-post", ({ postId, likes }) => {
+    console.log(`Post ${postId} liked, total likes: ${likes}`);
+    socket.broadcast.emit("post-liked", { postId, likes }); // send to all other clients
+  });
+
+  socket.on("disconnect", () => {
+    console.log("User disconnected:", socket.id);
+  });
+});
 
 app.use(
   cors({
@@ -85,6 +108,6 @@ app.put("/api/posts/:id/likes", (req, res) => {
   });
 });
 
-app.listen(PORT, () => {
+server.listen(PORT, () => {
   console.log(`Server running on http"//localhost:${PORT}`);
 });
