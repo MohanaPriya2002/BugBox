@@ -1,6 +1,8 @@
 import React, { useState } from "react";
 import axios from "axios";
 import { useNavigate } from "react-router-dom";
+import ReactQuill from "react-quill";
+import "react-quill/dist/quill.snow.css";
 
 const NewPostForm = () => {
   const navigate = useNavigate();
@@ -78,16 +80,14 @@ const NewPostForm = () => {
         <label className="block mb-2 text-gray-700 font-semibold">
           Content
         </label>
-        <textarea
-          name="content"
-          value={formData.content}
-          onChange={handleChange}
-          className="w-full p-2 border border-gray-300 rounded mb-4"
-          rows={6}
-          required
-        ></textarea>
 
-        <label className="block mb-2 text-gray-700 font-semibold">
+        <ReactQuill
+          style={{ height: "300px" }}
+          value={formData.content}
+          onChange={(value) => setFormData({ ...formData, content: value })}
+        ></ReactQuill>
+
+        <label className="block mb-2 mt-14 text-gray-700 font-semibold">
           Publish Date
         </label>
         <input

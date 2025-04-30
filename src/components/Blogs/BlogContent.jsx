@@ -1,6 +1,7 @@
 import React, { useEffect, useState } from "react";
 import { useParams } from "react-router";
 import axios from "axios";
+import DOMPurify from "dompurify";
 
 const BlogContent = () => {
   const { id } = useParams();
@@ -39,17 +40,21 @@ const BlogContent = () => {
 
   return (
     <div className="w-full min-h-screen pt-20 pb-10 bg-[#f9f9f9] flex justify-center">
-      <div className="max-w-[720px] mx-auto px-4 text-center">
+      <div className="max-w-[720px] mx-auto px-4 text-left">
         <img
-          className="h-64 w-full object-cover rounded-xl mb-6"
+          className="w-full max-h-[600px] object-contain rounded-xl mb-6"
           src={`http://localhost:5001${blog.image}`}
           alt={blog.heading}
         />
-        <h1 className="font-bold text-3xl mb-2">{blog.heading}</h1>
+        <h1 className="font-bold text-4xl mb-2">{blog.heading}</h1>
+        <hr className="my-6 border-t-2 border-gray-200" />
         <p className="text-gray-500 text-sm mb-6">
           Published on {blog.publishedAt}
         </p>
-        <p className="text-lg leading-relaxed text-gray-800">{blog.content}</p>
+        <div
+          className="prose max-w-none text-left"
+          dangerouslySetInnerHTML={{ __html: DOMPurify.sanitize(blog.content) }}
+        ></div>
       </div>
     </div>
   );

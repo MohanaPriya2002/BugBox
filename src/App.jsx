@@ -10,33 +10,47 @@ import BlogContentPage from "./pages/BlogContentPage";
 import Shop from "./pages/Shop";
 import ShopItemDetailsPage from "./pages/ShopItemDetailsPage";
 import CartPage from "./pages/CartPage";
-
-import useFetch from "./hooks/useFetch";
+import { AuthProvider } from "./context/AuthContext";
+import PrivateRoute from "./components/Blogs/PrivateRoute";
+import NewPostForm from "./pages/PostForm";
+import LoginForm from "./pages/BlogAdminLogin";
+import BlogAdminSignup from "./pages/BlogAdminSignup";
 
 const App = () => {
   const [cart, setCart] = useState([]);
 
   return (
     <div>
-      <Routes>
-        <Route path="/" element={<LandingPage />} />
-        <Route path="/about" element={<AboutPage />} />
-        <Route path="/contact" element={<ContactPage />} />
-        <Route path="/login" element={<LoginPage />} />
-        <Route path="/shop" element={<Shop />} />
-        <Route
-          path="/shop/:sku"
-          element={<ShopItemDetailsPage setCart={setCart} cart={cart} />}
-        />
-        <Route path="/cart" element={<CartPage cart={cart} />} />
+      <AuthProvider>
+        <Routes>
+          <Route path="/" element={<LandingPage />} />
+          <Route path="/about" element={<AboutPage />} />
+          <Route path="/contact" element={<ContactPage />} />
+          <Route path="/login" element={<LoginPage />} />
+          <Route path="/shop" element={<Shop />} />
+          <Route
+            path="/shop/:sku"
+            element={<ShopItemDetailsPage setCart={setCart} cart={cart} />}
+          />
+          <Route path="/cart" element={<CartPage cart={cart} />} />
 
-        <Route path="/blogs" element={<Blogs blogs={{ data: [] }} />} />
-        <Route
-          path="/blog/:id"
-          element={<BlogContentPage blogs={{ data: [] }} />}
-        />
-        <Route path="/new-post" element={<PostForm />} />
-      </Routes>
+          <Route path="/blogs" element={<Blogs blogs={{ data: [] }} />} />
+          <Route
+            path="/blog/:id"
+            element={<BlogContentPage blogs={{ data: [] }} />}
+          />
+          <Route path="/admin-signup" element={<BlogAdminSignup />}></Route>
+          <Route
+            path="/new-post"
+            element={
+              <PrivateRoute>
+                <NewPostForm></NewPostForm>
+              </PrivateRoute>
+            }
+          />
+          <Route path="/admin-login" element={<LoginForm />} />
+        </Routes>
+      </AuthProvider>
     </div>
   );
 };

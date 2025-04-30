@@ -8,14 +8,15 @@ const multer = require("multer");
 const path = require("path");
 const http = require("http");
 const { Server } = require("socket.io");
+const authRoutes = require("./auth");
 
-const server= http.createServer(app);
-const io=new Server(server,{
-  cors:{
+const server = http.createServer(app);
+const io = new Server(server, {
+  cors: {
     origin: "*",
     methods: ["GET", "POST"],
-  }
-})
+  },
+});
 
 io.on("connection", (socket) => {
   console.log("A user connected:", socket.id);
@@ -38,6 +39,7 @@ app.use(
 );
 app.use(bodyParser.json());
 app.use("/uploads", express.static("uploads"));
+app.use("/auth", authRoutes);
 
 const storage = multer.diskStorage({
   destination: (req, file, cb) => {

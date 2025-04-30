@@ -4,7 +4,8 @@ import Navbar from "../Navbar/Navbar";
 import { FiHeart, FiSearch } from "react-icons/fi";
 import { motion } from "framer-motion";
 import axios from "axios";
-import {io} from "socket.io-client"
+import { io } from "socket.io-client";
+import DOMPurify from "dompurify";
 
 const Blogs = () => {
   const [likes, setLikes] = useState(() => {
@@ -29,44 +30,44 @@ const Blogs = () => {
     socket.on("post-liked", ({ postId, likes: updatedLikes }) => {
       setLikes((prevLikes) => ({
         ...prevLikes,
-        [postId]: updatedLikes
+        [postId]: updatedLikes,
       }));
     });
-  
+
     return () => {
       socket.off("post-liked");
     };
   }, []);
 
-const socket = io("http://localhost:5001");
+  const socket = io("http://localhost:5001");
 
-const handleLikes = (id) => {
-  if (likedPosts.has(id)) {
-    setLikes((prevLikes) => {
-      const updatedLikes = Math.max((prevLikes[id] || 1) - 1, 0);
-      socket.emit("like-post", { postId: id, likes: updatedLikes });
-      return {
-        ...prevLikes,
-        [id]: updatedLikes,
-      };
-    });
-    setLikedPosts((prev) => {
-      const updated = new Set(prev);
-      updated.delete(id);
-      return updated;
-    });
-  } else {
-    setLikes((prevLikes) => {
-      const updatedLikes = (prevLikes[id] || 0) + 1;
-      socket.emit("like-post", { postId: id, likes: updatedLikes });
-      return {
-        ...prevLikes,
-        [id]: updatedLikes,
-      };
-    });
-    setLikedPosts((prev) => new Set(prev).add(id));
-  }
-};
+  const handleLikes = (id) => {
+    if (likedPosts.has(id)) {
+      setLikes((prevLikes) => {
+        const updatedLikes = Math.max((prevLikes[id] || 1) - 1, 0);
+        socket.emit("like-post", { postId: id, likes: updatedLikes });
+        return {
+          ...prevLikes,
+          [id]: updatedLikes,
+        };
+      });
+      setLikedPosts((prev) => {
+        const updated = new Set(prev);
+        updated.delete(id);
+        return updated;
+      });
+    } else {
+      setLikes((prevLikes) => {
+        const updatedLikes = (prevLikes[id] || 0) + 1;
+        socket.emit("like-post", { postId: id, likes: updatedLikes });
+        return {
+          ...prevLikes,
+          [id]: updatedLikes,
+        };
+      });
+      setLikedPosts((prev) => new Set(prev).add(id));
+    }
+  };
 
   useEffect(() => {
     axios
@@ -115,7 +116,6 @@ const handleLikes = (id) => {
                     src={`http://localhost:5001${blog.image}`}
                     alt={blog.heading}
                   />
-
                   <div className="flex justify-between items-center pt-4 px-5 text-[#F15A29] text-sm">
                     <div className="flex items-center">
                       <button
@@ -140,11 +140,9 @@ const handleLikes = (id) => {
                     </div>
                     <div>{blog.publishedAt}</div>
                   </div>
+
                   <div className="pt-1 px-6 pb-6">
                     <h3 className="font-bold text-xl my-2">{blog.heading}</h3>
-                    <p className="text-gray-600 text-base line-clamp-2">
-                      {blog.content}
-                    </p>
                   </div>
                 </Link>
               </motion.div>
