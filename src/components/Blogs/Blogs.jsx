@@ -19,12 +19,12 @@ const Blogs = () => {
   const [likedPosts, setLikedPosts] = useState(new Set());
   const [query, setQuery] = useState("");
 
-  // useEffect(() => {
-  //   axios
-  //     .get("http://localhost:5001/api/posts")
-  //     .then((res) => setBlogs(res.data))
-  //     .catch((err) => console.log("Error loading blogs:", err));
-  // }, []);
+  useEffect(() => {
+    axios
+      .get("http://localhost:5001/api/posts")
+      .then((res) => setBlogs(res.data))
+      .catch((err) => console.log("Error loading blogs:", err));
+  }, []);
 
   useEffect(() => {
     socket.on("post-liked", ({ postId, likes: updatedLikes }) => {
@@ -68,6 +68,19 @@ const Blogs = () => {
       setLikedPosts((prev) => new Set(prev).add(id));
     }
   };
+
+  useEffect(() => {
+    socket.on("post-liked", ({ postId, likes }) => {
+      setLikes((prev) => ({
+        ...prev,
+        [postId]: likes,
+      }));
+    });
+
+    return () => {
+      socket.off("post-liked");
+    };
+  }, []);
 
   useEffect(() => {
     axios

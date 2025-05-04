@@ -11,10 +11,11 @@ const { Server } = require("socket.io");
 const authRoutes = require("./auth");
 
 const server = http.createServer(app);
+
 const io = new Server(server, {
   cors: {
     origin: "*",
-    methods: ["GET", "POST"],
+    methods: ["GET", "POST", "PUT"],
   },
 });
 
@@ -23,7 +24,38 @@ io.on("connection", (socket) => {
 
   socket.on("like-post", ({ postId, likes }) => {
     console.log(`Post ${postId} liked, total likes: ${likes}`);
-    socket.broadcast.emit("post-liked", { postId, likes }); // send to all other clients
+
+    fs.readFile("posts.json", "utf-8", (err, data) => {
+      if (err) {
+        console.error("Error reading posts:", err);
+        return;
+      }
+
+      let posts;
+      try {
+        posts = JSON.parse(data);
+      } catch (parseErr) {
+        console.error("Error parsing posts.json:", parseErr);
+        return;
+      }
+
+      const index = posts.findIndex((p) => p.id === postId);
+      if (index === -1) {
+        console.error("Post not found:", postId);
+        return;
+      }
+
+      posts[index].likes = likes;
+
+      fs.writeFile("posts.json", JSON.stringify(posts, null, 2), (writeErr) => {
+        if (writeErr) {
+          console.error("Error writing updated posts.json:", writeErr);
+        } else {
+          console.log(`Updated likes for post ${postId} to ${likes}`);
+          socket.broadcast.emit("post-liked", { postId, likes });
+        }
+      });
+    });
   });
 
   socket.on("disconnect", () => {
@@ -40,6 +72,22 @@ app.use(
 app.use(bodyParser.json());
 app.use("/uploads", express.static("uploads"));
 app.use("/auth", authRoutes);
+
+app.get("/test-update", (req, res) => {
+  fs.readFile("posts.json", "utf-8", (err, data) => {
+    if (err) return res.status(500).send("Read failed");
+
+    const posts = JSON.parse(data || "[]");
+    if (posts.length > 0) {
+      posts[0].likes += 1;
+    }
+
+    fs.writeFile("posts.json", JSON.stringify(posts, null, 2), (err) => {
+      if (err) return res.status(500).send("Write failed");
+      res.send("Updated likes for first post");
+    });
+  });
+});
 
 const storage = multer.diskStorage({
   destination: (req, file, cb) => {
@@ -105,11 +153,26 @@ app.get("/api/posts/:id", (req, res) => {
 });
 
 app.put("/api/posts/:id/likes", (req, res) => {
+  const postId = Number(req.params.id);
+  const newLikes = req.body.likes;
+
   fs.readFile("posts.json", "utf-8", (err, data) => {
-    if (err) return res.status(500).send("Error incresing the number of likes");
+    if (err) return res.status(500).send("Error reading posts");
+
+    let posts = JSON.parse(data || "[]");
+    const index = posts.findIndex((p) => p.id === postId);
+
+    if (index === -1) return res.status(404).send("Post not found");
+
+    posts[index].likes = newLikes;
+
+    fs.writeFile("posts.json", JSON.stringify(posts, null, 2), (err) => {
+      if (err) return res.status(500).send("Error writing updated likes");
+      res.json({ success: true, updatedPost: posts[index] });
+    });
   });
 });
 
 server.listen(PORT, () => {
-  console.log(`Server running on http"//localhost:${PORT}`);
+  console.log(`Server running at http://localhost:${PORT}`);
 });
