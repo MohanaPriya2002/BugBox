@@ -22,8 +22,8 @@ const io = new Server(server, {
 io.on("connection", (socket) => {
   console.log("A user connected:", socket.id);
 
-  socket.on("like-post", ({ postId, likes }) => {
-    console.log(`Post ${postId} liked, total likes: ${likes}`);
+  socket.on("like-post", ({ postId }) => {
+    console.log(`Received like for post ${postId}`);
 
     fs.readFile("posts.json", "utf-8", (err, data) => {
       if (err) {
@@ -45,19 +45,20 @@ io.on("connection", (socket) => {
         return;
       }
 
-      posts[index].likes = likes;
+      posts[index].likes = (posts[index].likes || 0) + 1;
+      const updatedLikes = posts[index].likes;
 
       fs.writeFile("posts.json", JSON.stringify(posts, null, 2), (writeErr) => {
         if (writeErr) {
           console.error("Error writing updated posts.json:", writeErr);
         } else {
-          console.log(`Updated likes for post ${postId} to ${likes}`);
-          socket.broadcast.emit("post-liked", { postId, likes });
+          console.log(`Updated likes for post ${postId} to ${updatedLikes}`);
+
+          io.emit("post-liked", { postId, likes: updatedLikes });
         }
       });
     });
   });
-
   socket.on("disconnect", () => {
     console.log("User disconnected:", socket.id);
   });
