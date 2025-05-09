@@ -4,7 +4,6 @@ import { motion } from "framer-motion";
 import BlogContent from "../components/Blogs/BlogContent.jsx";
 
 function BlogContentPage({ blogs }) {
-  console.log("Blog Content Page");
   return (
     <motion.div
       initial={{ opacity: 0 }}

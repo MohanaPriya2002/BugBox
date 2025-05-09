@@ -10,6 +10,10 @@ const socket = io("http://localhost:5001");
 
 const Blogs = () => {
   const [likes, setLikes] = useState({});
+  const [likedLocal, setLikedLocal] = useState(() => {
+    const stored = localStorage.getItem("likedPosts");
+    return stored ? JSON.parse(stored) : [];
+  });
   const [blogs, setBlogs] = useState([]);
   const [query, setQuery] = useState("");
 
@@ -42,6 +46,13 @@ const Blogs = () => {
   }, []);
 
   const handleLikes = (id) => {
+    if (likedLocal.includes(id)) return;
+
+    const updatedList = [...likedLocal, id];
+    console.log(updatedList);
+    setLikedLocal(updatedList);
+    localStorage.setItem("likedPosts", JSON.stringify(updatedList));
+
     socket.emit("like-post", { postId: id });
   };
 
