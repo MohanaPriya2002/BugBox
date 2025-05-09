@@ -19,22 +19,10 @@ const io = new Server(server, {
   },
 });
 
-const likedByUsers = {};
-
 io.on("connection", (socket) => {
   console.log("A user connected:", socket.id);
 
   socket.on("like-post", ({ postId }) => {
-    if (!likedByUsers[socket.id]) {
-      console.log("Initializing liked set for socket", socket.id);
-      likedByUsers[socket.id] = new Set();
-    }
-    if (likedByUsers[socket.id].has(postId)) {
-      console.log(`Socket ${socket.id} already liked post ${postId}`);
-      return;
-    }
-    likedByUsers[socket.id].add(postId);
-
     console.log(`Received like for post ${postId}`);
 
     fs.readFile("posts.json", "utf-8", (err, data) => {
@@ -73,7 +61,6 @@ io.on("connection", (socket) => {
   });
   socket.on("disconnect", () => {
     console.log("User disconnected:", socket.id);
-    delete likedByUsers[socket.id];
   });
 });
 
