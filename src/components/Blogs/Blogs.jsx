@@ -2,7 +2,7 @@ import React, { useState, useEffect } from "react";
 import { Link } from "react-router-dom";
 import Navbar from "../Navbar/Navbar";
 import { FiHeart, FiSearch } from "react-icons/fi";
-import { motion } from "framer-motion";
+import { motion, spring } from "framer-motion";
 import axios from "axios";
 import { io } from "socket.io-client";
 
@@ -49,7 +49,7 @@ const Blogs = () => {
     if (likedLocal.includes(id)) return;
 
     const updatedList = [...likedLocal, id];
-    console.log(updatedList);
+
     setLikedLocal(updatedList);
     localStorage.setItem("likedPosts", JSON.stringify(updatedList));
 
@@ -95,7 +95,9 @@ const Blogs = () => {
                   />
                   <div className="flex justify-between items-center pt-4 px-5 text-[#F15A29] text-sm">
                     <div className="flex items-center">
-                      <button
+                      <motion.button
+                        whileTap={{ scale: 1.3 }}
+                        transition={{ type: "spring" }}
                         onClick={(e) => {
                           e.preventDefault();
                           e.stopPropagation();
@@ -103,8 +105,14 @@ const Blogs = () => {
                         }}
                         className="hover:scale-110 transition"
                       >
-                        <FiHeart className="text-xl" />
-                      </button>
+                        <FiHeart
+                          className={`text-xl ${
+                            likedLocal.includes(blog.id)
+                              ? "text-red-500"
+                              : "text-gray-400"
+                          }`}
+                        />
+                      </motion.button>
                       <span className="ml-2 text-black font-medium">
                         {likes[blog.id] || 0}
                       </span>
