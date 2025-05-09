@@ -15,6 +15,8 @@ import PrivateRoute from "./components/Blogs/PrivateRoute";
 import NewPostForm from "./pages/PostForm";
 import LoginForm from "./pages/BlogAdminLogin";
 import BlogAdminSignup from "./pages/BlogAdminSignup";
+import AdminDashboard from "./components/Blogs/AdminDashboard";
+import EditBlogPost from "./pages/EditBlogsPost";
 
 const App = () => {
   const [cart, setCart] = useState([]);
@@ -49,6 +51,12 @@ const App = () => {
             }
           />
           <Route path="/admin-login" element={<LoginForm />} />
+          <Route path="/admin-dashboard"  element={
+              <PrivateRoute>
+                <AdminDashboard></AdminDashboard>
+              </PrivateRoute>
+            }></Route>
+          <Route path="/edit-blog" element={<EditBlogPost/>}></Route>
         </Routes>
       </AuthProvider>
     </div>

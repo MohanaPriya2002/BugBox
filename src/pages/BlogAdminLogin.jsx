@@ -17,7 +17,7 @@ const LoginForm = () => {
       const res = await axios.post("http://localhost:5001/auth/login", form);
       localStorage.setItem("token", res.data.token);
       alert("Login successful");
-      navigate("/new-post");
+      navigate("/admin-dashboard");
     } catch (err) {
       if (err.response) {
         console.error("Response error:", err.response.data);
