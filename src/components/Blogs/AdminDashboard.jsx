@@ -2,16 +2,19 @@ import React, { useEffect, useState } from "react";
 import axios from "axios";
 import NewPostForm from "../../pages/PostForm";
 import EditBlogPost from "../../pages/EditBlogsPost";
-import { FiEdit, FiTrash2, FiPlus } from "react-icons/fi";
+import { FiEdit, FiTrash2, FiPlus, FiLogOut } from "react-icons/fi";
 import { useNavigate } from "react-router";
 import { motion } from "framer-motion";
+import { useAuth } from "../../context/AuthContext";
 
 const AdminDashboard = () => {
+
   const navigate = useNavigate();
   const [blogs, setBlogs] = useState([]);
   const [editingBlog, setEditingBlog] = useState(null);
   const [showForm, setShowForm] = useState(false);
   const [isEditing, setIsEditing] = useState(false);
+  const { logout } = useAuth();
 
   useEffect(() => {
     fetchBlogs();
@@ -43,22 +46,34 @@ const AdminDashboard = () => {
     setIsEditing(false);
     fetchBlogs();
   };
+  const handleLogout = () => {
+    logout(); // Clear auth context + localStorage
+    navigate("/admin-login"); // Redirect to login
+  };
 
   return (
     <div className="p-8 max-w-[1200px] mx-auto">
       <div className="flex justify-between items-center mb-6">
-        <h1 className="text-3xl font-bold">Admin Dashboard</h1>
-        <button
-          onClick={() => {
-            setEditingBlog(null);
-            setIsEditing(false);
-            setShowForm(true);
-          }}
-          className="bg-orange-500 hover:bg-orange-600 text-white px-4 py-2 rounded flex items-center gap-2"
-        >
-          <FiPlus /> Add New Post
-        </button>
-      </div>
+  <h1 className="text-3xl font-bold">Admin Dashboard</h1>
+  <div className="flex gap-4">
+    <button
+      onClick={() => {
+        setEditingBlog(null);
+        setIsEditing(false);
+        setShowForm(true);
+      }}
+      className="bg-orange-500 hover:bg-orange-600 text-white px-4 py-2 rounded flex items-center gap-2"
+    >
+      <FiPlus /> Add New Post
+    </button>
+    <button
+      onClick={handleLogout}
+      className="bg-orange-500 hover:bg-orange-600 text-white px-4 py-2 rounded flex items-center gap-2"
+    >
+      <FiLogOut /> Logout
+    </button>
+  </div>
+</div>
 
       {showForm &&
         (isEditing ? (

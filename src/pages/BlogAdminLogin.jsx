@@ -1,12 +1,12 @@
-// src/pages/LoginForm.jsx
 import React, { useState } from "react";
 import axios from "axios";
 import { useNavigate } from "react-router-dom";
+import { useAuth } from "../context/AuthContext"; 
 
 const LoginForm = () => {
   const [form, setForm] = useState({ username: "", password: "" });
   const navigate = useNavigate();
-
+  const { login } = useAuth(); 
   const handleChange = (e) => {
     setForm({ ...form, [e.target.name]: e.target.value });
   };
@@ -15,7 +15,7 @@ const LoginForm = () => {
     e.preventDefault();
     try {
       const res = await axios.post("http://localhost:5001/auth/login", form);
-      localStorage.setItem("token", res.data.token);
+      login(res.data.token); 
       alert("Login successful");
       navigate("/admin-dashboard");
     } catch (err) {

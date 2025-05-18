@@ -47,7 +47,7 @@ const App = () => {
             path="/admin-dashboard"
             element={
               <PrivateRoute>
-                <AdminDashboard></AdminDashboard>
+                <AdminDashboard/>
               </PrivateRoute>
             }
           ></Route>
