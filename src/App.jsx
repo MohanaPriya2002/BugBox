@@ -17,6 +17,7 @@ import LoginForm from "./pages/BlogAdminLogin";
 import BlogAdminSignup from "./pages/BlogAdminSignup";
 import AdminDashboard from "./components/Blogs/AdminDashboard";
 import EditBlogPost from "./pages/EditBlogsPost";
+import ProtectedRoute from "./components/Blogs/ProtectedRouter";
 
 const App = () => {
   const [cart, setCart] = useState([]);
@@ -46,9 +47,9 @@ const App = () => {
           <Route
             path="/admin-dashboard"
             element={
-              <PrivateRoute>
+              <ProtectedRoute>
                 <AdminDashboard/>
-              </PrivateRoute>
+              </ProtectedRoute>
             }
           ></Route>
           <Route path="/edit-blog" element={<EditBlogPost />}></Route>
