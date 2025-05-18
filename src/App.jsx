@@ -42,21 +42,16 @@ const App = () => {
             element={<BlogContentPage blogs={{ data: [] }} />}
           />
           <Route path="/admin-signup" element={<BlogAdminSignup />}></Route>
-          <Route
-            path="/new-post"
-            element={
-              <PrivateRoute>
-                <NewPostForm></NewPostForm>
-              </PrivateRoute>
-            }
-          />
           <Route path="/admin-login" element={<LoginForm />} />
-          <Route path="/admin-dashboard"  element={
+          <Route
+            path="/admin-dashboard"
+            element={
               <PrivateRoute>
                 <AdminDashboard></AdminDashboard>
               </PrivateRoute>
-            }></Route>
-          <Route path="/edit-blog" element={<EditBlogPost/>}></Route>
+            }
+          ></Route>
+          <Route path="/edit-blog" element={<EditBlogPost />}></Route>
         </Routes>
       </AuthProvider>
     </div>

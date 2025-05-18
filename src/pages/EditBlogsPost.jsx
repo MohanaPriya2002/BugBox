@@ -10,22 +10,33 @@ const EditBlogPost = ({ blog, onCancel, onSaved }) => {
     image: null,
   });
 
+  const [previewImage, setPreviewImage] = useState(null);
+
   useEffect(() => {
     if (blog) {
       setFormData({
         heading: blog.heading || "",
         content: blog.content || "",
-        image: null, 
+        image: blog.image || null,
       });
+      setPreviewImage(`http://localhost:5001${blog.image}`);
     }
   }, [blog]);
 
   const handleChange = (e) => {
     const { name, value, files } = e.target;
-    setFormData((prev) => ({
-      ...prev,
-      [name]: files ? files[0] : value,
-    }));
+    if (files) {
+      setFormData((prev) => ({
+        ...prev,
+        [name]: files[0],
+      }));
+      setPreviewImage(URL.createObjectURL(files[0]));
+    } else {
+      setFormData((prev) => ({
+        ...prev,
+        [name]: value,
+      }));
+    }
   };
 
   const handleContentChange = (value) => {
@@ -79,8 +90,18 @@ const EditBlogPost = ({ blog, onCancel, onSaved }) => {
         />
       </div>
 
+      {previewImage && (
+        <img
+          src={previewImage}
+          alt="Current uploaded"
+          className="w-40 h-24 object-cover mb-4 rounded"
+        />
+      )}
+
       <div>
-        <label className="block font-medium mb-1">Update Image (Optional)</label>
+        <label className="block font-medium mb-1">
+          Update Image (Optional)
+        </label>
         <input
           type="file"
           name="image"

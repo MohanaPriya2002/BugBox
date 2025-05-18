@@ -3,8 +3,11 @@ import axios from "axios";
 import NewPostForm from "../../pages/PostForm";
 import EditBlogPost from "../../pages/EditBlogsPost";
 import { FiEdit, FiTrash2, FiPlus } from "react-icons/fi";
+import { useNavigate } from "react-router";
+import { motion } from "framer-motion";
 
 const AdminDashboard = () => {
+  const navigate = useNavigate();
   const [blogs, setBlogs] = useState([]);
   const [editingBlog, setEditingBlog] = useState(null);
   const [showForm, setShowForm] = useState(false);
@@ -57,8 +60,8 @@ const AdminDashboard = () => {
         </button>
       </div>
 
-      {showForm && (
-        isEditing ? (
+      {showForm &&
+        (isEditing ? (
           <EditBlogPost
             blog={editingBlog}
             onSaved={handleSave}
@@ -77,8 +80,7 @@ const AdminDashboard = () => {
               setIsEditing(false);
             }}
           />
-        )
-      )}
+        ))}
 
       <div className="overflow-x-auto mt-6">
         <table className="min-w-full bg-white border rounded-lg shadow">
@@ -92,7 +94,7 @@ const AdminDashboard = () => {
           </thead>
           <tbody>
             {blogs.map((blog) => (
-              <tr key={blog.id} className="hover:bg-gray-50 text-sm">
+              <tr key={blog.id} className="hover:bg-gray-50 text-sm ">
                 <td className="p-4 border-b">
                   <img
                     src={`http://localhost:5001${blog.image}`}
@@ -100,8 +102,20 @@ const AdminDashboard = () => {
                     className="h-16 w-24 object-cover rounded"
                   />
                 </td>
-                <td className="p-4 border-b font-medium">{blog.heading}</td>
-                <td className="p-4 border-b text-gray-600">{blog.publishedAt}</td>
+                <motion.td
+                  className="p-4 border-b font-medium cursor-pointer"
+                  onClick={() => navigate(`/blog/${blog.id}`)}
+                  initial={{ opacity: 0, y: 20 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  transition={{ duration: 0.3, ease: "easeOut" }}
+                  whileHover={{ scale: 1.01 }}
+                >
+                  {blog.heading}
+                </motion.td>
+
+                <td className="p-4 border-b text-gray-600">
+                  {blog.publishedAt}
+                </td>
                 <td className="p-4 border-b">
                   <div className="flex gap-3">
                     <button

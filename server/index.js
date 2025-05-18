@@ -67,7 +67,8 @@ io.on("connection", (socket) => {
 app.use(
   cors({
     origin: "*",
-    methods: ["GET", "POST"],
+    methods: ["GET", "POST", "PUT", "DELETE"],
+    allowedHeaders: ["Content-Type", "Authorization"],
   })
 );
 app.use(bodyParser.json());
@@ -150,6 +151,48 @@ app.get("/api/posts/:id", (req, res) => {
     } else {
       res.status(404).send("Post not found");
     }
+  });
+});
+
+app.delete("/api/posts/:id", (req, res) => {
+  const postId = Number(req.params.id);
+
+  fs.readFile("posts.json", "utf-8", (err, data) => {
+    if (err) return res.status(500).send("Error reading posts");
+    let posts = JSON.parse(data || "[]");
+    const filteredPosts = posts.filter((post) => post.id !== postId);
+
+    fs.writeFile(
+      "posts.json",
+      JSON.stringify(filteredPosts, null, 2),
+      (err) => {
+        if (err) return res.status(500).send("Failed to delete post");
+        res.sendStatus(204);
+      }
+    );
+  });
+});
+
+app.put("/api/posts/:id", upload.single("image"), (req, res) => {
+  const postId = Number(req.params.id);
+
+  fs.readFile("posts.json", "utf-8", (err, data) => {
+    if (err) return res.status(500).send("Error reading posts");
+
+    let posts = JSON.parse(data || "[]");
+    const index = posts.findIndex((p) => p.id === postId);
+    if (index === -1) return res.status(404).send("Post not found");
+
+    posts[index].heading = req.body.heading || posts[index].heading;
+    posts[index].content = req.body.content || posts[index].content;
+    if (req.file) {
+      posts[index].image = `/uploads/${req.file.filename}`;
+    }
+
+    fs.writeFile("posts.json", JSON.stringify(posts, null, 2), (err) => {
+      if (err) return res.status(500).send("Error writing updated post");
+      res.json({ success: true, updatedPost: posts[index] });
+    });
   });
 });
 

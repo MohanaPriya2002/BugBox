@@ -1,6 +1,6 @@
-import React, { useState } from "react";
+import React, { useState, useEffect } from "react";
 import axios from "axios";
-import { useNavigate } from "react-router-dom";
+import { useNavigate, Link } from "react-router-dom";
 import ReactQuill from "react-quill";
 import "react-quill/dist/quill.snow.css";
 
@@ -25,6 +25,10 @@ const NewPostForm = () => {
   const handleSubmit = async (e) => {
     e.preventDefault();
 
+    if (!formData.content.trim()) {
+      alert("Content field is required");
+      return;
+    }
     const postData = new FormData();
     postData.append("heading", formData.heading);
     postData.append("image", formData.image);
@@ -44,6 +48,13 @@ const NewPostForm = () => {
       console.log("Error saving post:", err);
       alert("Error saving post");
     }
+  };
+
+  const handleCancel = (e) => {
+    e.preventDefault();
+    console.log("Canceling form submission");
+    window.history.pushState({}, "", "/admin-dashboard");
+    window.location.reload();
   };
 
   return (
@@ -103,6 +114,13 @@ const NewPostForm = () => {
           className="w-full bg-[#f15a29] text-white py-2 px-4 rounded hover:bg-[#e14b1f]"
         >
           Submit Post
+        </button>
+        <button
+          type="button"
+          onClick={handleCancel}
+          className="w-full bg-gray-400 text-white py-2 px-4 rounded hover:bg-gray-600 mt-2"
+        >
+          Cancel
         </button>
       </form>
     </div>

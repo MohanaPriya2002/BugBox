@@ -1,18 +1,6 @@
 [
   {
-    "username": "Test1@gmail.com",
-    "password": "$2b$10$Kh9V3VbJaWPue.V.0si5.uRqRqy/2x2vG2kniIB1ttU/1AslUq936"
-  },
-  {
-    "username": "Laksmai123",
-    "password": "$2b$10$x1w.PxRVXsiSCacdGZ1bDOGO4kFZtd.3BgJFYRXRDSaPvniClo0iG"
-  },
-  {
-    "username": "lakshmi2002",
-    "password": "$2b$10$DBH734YhBmtlA4T5FZyPU.wiy.lcS5HQ5HxrYggEtsDOgR94AaoiG"
-  },
-  {
-    "username": "lakshmi2002",
-    "password": "$2b$10$KVz.ztwkPwY.qtCEaeXeMuRs5OowqBG.vGnYD0ol2ZIG3DpCRxvY2"
+    "username": "bgbAdmin",
+    "password": "$2b$10$TprhKIJGDEiOI0yOcWRjxejbwjl1283xPcpVmuC1r6F99D945pOLG"
   }
 ]
